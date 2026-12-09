@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ececea">
+  <meta name="description" content="Иванова Евгения — маркетолог. Кейсы Burger King, Ozon Fresh и Fitness Shock.">
+  <title>Иванова Евгения — маркетинг и результаты</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('cloud-js');</script>
+  <script defer src="js/main.js"></script>
+<script>
+  (function () {
+    function copyFallback(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+    }
+    function init() {
+      var btn = document.querySelector('.contact-email');
+      if (!btn) return;
+      var note = btn.querySelector('.copy-note');
+      var timer = null;
+      /* Слушатель на документе в фазе перехвата: сработает даже в том случае,
+         если обработчик копирования в js/main.js остановит событие на кнопке. */
+      document.addEventListener('click', function (event) {
+        if (!btn.contains(event.target)) return;
+        var email = btn.getAttribute('data-copy-email') || 'artb_eivanova@mail.ru';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).catch(function () { copyFallback(email); });
+        } else {
+          copyFallback(email);
+        }
+        if (!note) return;
+        note.classList.add('is-visible');
+        clearTimeout(timer);
+        timer = setTimeout(function () { note.classList.remove('is-visible'); }, 1600);
+      }, true);
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <!-- сборка 2026-12-08 · схема CRM Ozon встроена в index.html, лупа схемы внутри index (внешние файлы схем не нужны) -->
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Навигация по странице">
+      <a href="#bk">Проекты</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Первый экран: фигура и «облако» логотипов вокруг неё. Логотипы декоративные, не кликабельные. -->
+    <section class="hero section" id="top" aria-label="Иванова Евгения — маркетинг и результаты">
+      <p class="hero-name">Иванова Евгения</p>
+      <aside class="hero-disciplines" aria-label="Сферы работы">
+        <span class="discipline discipline-ecommerce">e-commerce</span>
+        <span class="discipline discipline-fmcg">FMCG</span>
+        <span class="discipline discipline-restaurant">Ресторанный <br>бизнес</span>
+      </aside>
+
+      <div class="hero-cloud" data-hero-cloud>
+        <img class="hero-girl" src="assets/hero_photo_evgenia.webp" width="848" height="1232" alt="Евгения Иванова" fetchpriority="high">
+        <div class="cloud-cards" aria-hidden="true">
+          <div class="cloud-card" data-card="0"><div class="cloud-float"><div class="cloud-face card-fill"><img src="assets/logo_burgerking.png" width="480" height="480" alt="" decoding="async"></div></div></div>
+          <div class="cloud-card" data-card="1"><div class="cloud-float"><div class="cloud-face card-fill"><img src="assets/logo_ozon.png" width="480" height="480" alt="" decoding="async"></div></div></div>
+          <div class="cloud-card" data-card="2"><div class="cloud-float"><div class="cloud-face card-fill"><img src="assets/logo_company4.png" width="480" height="484" alt="" decoding="async"></div></div></div>
+          <div class="cloud-card" data-card="3"><div class="cloud-float"><div class="cloud-face card-pad"><img src="assets/logo_frutonyanya.png" width="321" height="282" alt="" decoding="async"></div></div></div>
+          <div class="cloud-card" data-card="4"><div class="cloud-float"><div class="cloud-face card-pad"><img src="assets/logo_shocks.png" width="560" height="413" alt="" decoding="async"></div></div></div>
+          <div class="cloud-card" data-card="5"><div class="cloud-float"><div class="cloud-face card-pad"><img src="assets/logo_malyshkam.png" width="333" height="212" alt="" decoding="async"></div></div></div>
+        </div>
+      </div>
+
+      <a class="hero-scroll" href="#bk">Листай <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <!-- Burger King: сначала итоговый экран с цифрами, затем подробности и CRM-кейс. -->
+    <section class="case case-bk" id="bk" aria-labelledby="bk-title">
+      <div class="case-overview bk-overview">
+        <div class="overview-inner">
+          <header class="overview-heading">
+            <p class="eyebrow period-label">Июль 2016 — Ноябрь 2019</p>
+            <h2 class="brand-title bk-title" id="bk-title">Burger King</h2>
+            <p class="overview-subtitle">Кейс · Программа лояльности / CRM</p>
+          </header>
+          <p class="overview-copy">Разработала механику программы лояльности, сайт, CRM и продвижение по всей России.</p>
+          <div class="overview-metrics bk-metrics" aria-label="Результаты программы лояльности Burger King">
+            <article class="metric-card"><strong data-count="300000" data-format="guests">300 000+</strong><span>гостей в CRM</span></article>
+            <article class="metric-card"><strong data-count="36.5" data-format="million">36,5 млн ₽</strong><span>прибыли в год</span></article>
+            <article class="metric-card"><strong data-count="301" data-format="percent">301%</strong><span>ROMI</span></article>
+            <article class="metric-card"><strong data-count="10" data-format="investment">10+ млн ₽</strong><span>вложено гостями</span></article>
+            <article class="metric-card"><strong data-count="11" data-format="plusPercent">+11%</strong><span>транзакций и пополнений онлайн</span></article>
+          </div>
+        </div>
+      </div>
+
+      <section class="case-detail bk-detail" id="bk-case" aria-labelledby="bk-detail-title">
+        <div class="detail-inner">
+          <header class="detail-heading">
+            <p class="eyebrow">Программа лояльности</p>
+            <h2 class="detail-title" id="bk-detail-title">Burger King <span>· лояльность</span></h2>
+          </header>
+          <div class="detail-columns bk-detail-columns">
+            <section class="detail-list" aria-labelledby="bk-tasks-title">
+              <h3 id="bk-tasks-title">Задачи</h3>
+              <ol class="task-list">
+                <li>Разработать визуальную концепцию проекта</li>
+                <li>Разработать механику программы</li>
+                <li>Организовать закупку и поставку карт, техническое обслуживание</li>
+                <li>Разработать и организовать план продвижения</li>
+                <li>Провести пилот в Москве и масштабировать проект на всю Россию</li>
+              </ol>
+            </section>
+            <section class="detail-list" aria-labelledby="bk-results-title">
+              <h3 id="bk-results-title">Результаты</h3>
+              <ul class="check-list">
+                <li>Разработаны, произведены и доставлены до точек карты и POS-материалы. Создан сайт с личным кабинетом и онлайн-оплатой.</li>
+                <li>Созданы регламенты и организована бесперебойная поставка по всей России.</li>
+                <li>Реализовано офлайн- и онлайн-продвижение.</li>
+                <li>Реализованы CRM, локальные акции и партнёрские программы (Яндекс Такси, Giftery.ru и др.).</li>
+                <li class="result-key">Собрана база более 300 тыс. гостей; на карты вложено более 10 млн ₽; прибыль — более 36,5 млн ₽ в год; ROMI — 301%.</li>
+              </ul>
+            </section>
+            <section class="gallery bk-gallery" data-gallery="bk" aria-label="Материалы программы лояльности Burger King">
+              <div class="gallery-track">
+                <figure class="gallery-slide is-active" data-slide><img src="assets/Descsite.png" width="626" height="790" alt="Сайт и личный кабинет программы лояльности Burger King" loading="lazy" decoding="async" data-lightbox></figure>
+                <figure class="gallery-slide" data-slide><img src="assets/bk_lk_privileges.jpg" alt="Страница привилегий программы лояльности" loading="lazy" decoding="async" data-lightbox></figure>
+                <figure class="gallery-slide" data-slide><img src="assets/bk_online_topup.jpg" alt="Онлайн-пополнение карты Burger King" loading="lazy" decoding="async" data-lightbox></figure>
+              </div>
+              <button class="zoom-button gallery-zoom" type="button" data-open-image aria-label="Увеличить изображение Burger King"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6"></path></svg></button>
+              <div class="gallery-controls"><button type="button" data-gallery-prev aria-label="Предыдущий материал">←</button><span data-gallery-index>01 / 03</span><button type="button" data-gallery-next aria-label="Следующий материал">→</button></div>
+            </section>
+          </div>
+          <button class="panel-tab" type="button" data-panel-open="panel-bk"><span class="panel-tab-label">Email-рассылка</span><span class="panel-tab-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></span></button>
+        </div>
+      </section>
+    </section>
+
+    <!-- Ozon: обзор с цифрами и следующий за ним экран с задачами, результатами, таблицей и слайдером. -->
+    <section class="case case-ozon" id="ozon" aria-labelledby="ozon-title">
+      <div class="case-overview ozon-overview">
+        <div class="overview-inner">
+          <header class="overview-heading">
+            <p class="eyebrow period-label">Ноябрь 2019 — Август 2023</p>
+            <h2 class="brand-title ozon-title" id="ozon-title">Ozon</h2>
+          </header>
+          <p class="overview-copy">Разрабатывала и оптимизировала витрину и промо-направления Ozon Fresh. Провела A/B-тест редизайна витрины на всей аудитории.</p>
+          <div class="overview-metrics ozon-metrics" aria-label="Результаты проекта Ozon Fresh">
+            <article class="metric-card"><strong data-count="13.7" data-format="decimalPercent">+13,7%</strong><span>CR в заказ</span></article>
+            <article class="metric-card"><strong data-count="9.2" data-format="decimalPercent">+9,2%</strong><span>CTR плиток</span></article>
+            <article class="metric-card"><strong data-count="8.3" data-format="decimalPercent">+8,3%</strong><span>GMV витрины</span></article>
+            <article class="metric-card"><strong data-count="0.6" data-format="decimalPlus">+0,6</strong><span>заказа в неделю</span></article>
+          </div>
+        </div>
+      </div>
+
+      <section class="case-detail ozon-detail" id="ozon-case" aria-label="Задачи и результаты Ozon Fresh">
+        <div class="detail-inner">
+          <header class="detail-heading"><p class="eyebrow">Ozon Fresh · витрина и CRM</p></header>
+          <div class="ozon-detail-layout">
+            <div class="ozon-detail-lists">
+              <section class="detail-list" aria-labelledby="ozon-tasks-title">
+                <h3 id="ozon-tasks-title">Задачи</h3>
+                <ol class="task-list">
+                  <li>Настроить поиск по каталогу совместно с командой разработки.</li>
+                  <li>Оптимизировать витрину и провести A/B-тестирование.</li>
+                  <li>Разработать CRM-коммуникации для клиентских сегментов.</li>
+                </ol>
+              </section>
+              <section class="detail-list" aria-labelledby="ozon-results-title">
+                <h3 id="ozon-results-title">Результаты</h3>
+                <ul class="check-list">
+                  <li>Оптимизированы витрина и промо-направления Ozon Fresh.</li>
+                  <li>A/B-тест на всей аудитории: CR в заказ +13,7%, CTR плиток +9,2%, GMV витрины +8,3%.</li>
+                  <li>Собраны CRM-коммуникации для покупателей и клиентских сегментов.</li>
+                </ul>
+              </section>
+            </div>
+          <div class="ozon-case-gallery">
+            <section class="gallery" data-gallery="ozon-case" aria-label="Витрина Ozon Fresh">
+              <div class="gallery-track">
+                <figure class="gallery-slide is-active" data-slide><img src="assets/ozon-vitrina.png" alt="Витрина Ozon Fresh" loading="lazy" decoding="async" data-lightbox></figure>
+              </div>
+              <button class="zoom-button gallery-zoom" type="button" data-open-image aria-label="Увеличить изображение витрины Ozon Fresh"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6"></path></svg></button>
+              <div class="gallery-controls"><button type="button" data-gallery-prev aria-label="Предыдущий материал">←</button><span data-gallery-index>01 / 01</span><button type="button" data-gallery-next aria-label="Следующий материал">→</button></div>
+            </section>
+          </div>
+          </div>
+          
+          <button class="panel-tab" type="button" data-panel-open="panel-ozon"><span class="panel-tab-label">CRM коммуникация</span><span class="panel-tab-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></span></button>
+        </div>
+      </section>
+    </section>
+
+    <!-- Fitness Shock: две группы результатов, затем задачи, чек-лист и материалы в том же кейсе. -->
+    <section class="case case-fitness" id="fitness" aria-labelledby="fitness-title">
+      <div class="case-overview fitness-overview">
+        <div class="overview-inner">
+          <header class="overview-heading">
+            <p class="eyebrow period-label">Август 2023</p>
+            <h2 class="brand-title fitness-title" id="fitness-title">Fitness Shock</h2>
+          </header>
+          <p class="overview-copy">Настройка внешнего трафика через programmatic и спецпроекты с Т-Банком.</p>
+          <div class="fitness-result-groups" aria-label="Результаты Fitness Shock">
+            <section class="fitness-result-row" aria-labelledby="programmatic-title">
+              <h3 id="programmatic-title">Programmatic</h3>
+              <div class="result-metric"><strong data-count="2.5" data-format="millionImpressions">2,5 млн</strong><span>показов / 4 недели</span></div>
+              <div class="result-metric"><strong data-count="142" data-count-secondary="135" data-format="pairPercent">+142% / +135%</strong><span>рост продаж в шт. / в руб.</span></div>
+              <div class="result-metric"><strong data-count="26.5" data-format="decimalPercent">+26,5%</strong><span>brand lift</span></div>
+              <div class="result-metric"><strong data-count="99" data-count-secondary="303" data-format="rangePercent">от +99% до +303%</strong><span>рост запросов</span></div>
+            </section>
+            <section class="fitness-result-row" aria-labelledby="tbank-title">
+              <h3 id="tbank-title">Спецпроект · Т-Банк</h3>
+              <div class="result-metric"><strong data-count="188" data-count-secondary="121" data-format="pairUpTo">до +188% / +121%</strong><span>рост в шт. / прирост в руб.</span></div>
+              <div class="result-metric"><strong data-count="14" data-format="upToPercent">до +14%</strong><span>средний чек</span></div>
+              <div class="result-metric"><strong data-count="210" data-format="upToPlainPercent">до 210%</strong><span>ROMI</span></div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <section class="case-detail fitness-detail" id="fitness-case" aria-label="Задачи и результаты Fitness Shock">
+        <div class="detail-inner">
+          <header class="detail-heading"><p class="eyebrow">Fitness Shock · внешний трафик</p></header>
+          <div class="fitness-detail-layout">
+            <section class="detail-list" aria-labelledby="fitness-tasks-title">
+              <h3 id="fitness-tasks-title">Задачи</h3>
+              <ol class="task-list">
+                <li>Разработать механику акции.</li>
+                <li>Найти партнёров и выбрать лучшие условия.</li>
+                <li>Организовать запуск и подобрать ассортимент.</li>
+                <li>Контролировать промо и аналитику.</li>
+              </ol>
+            </section>
+            <section class="detail-list" aria-labelledby="fitness-results-title">
+              <h3 id="fitness-results-title">Результаты</h3>
+              <ul class="check-list fitness-check-list">
+                <li>Согласованы бюджет и KPI.</li>
+                <li>Подготовлены макеты и протестированы механики.</li>
+                <li class="result-key">Programmatic: 2,5 млн показов за 4 недели; рост продаж +142% в штуках и +135% в рублях; brand lift +26,5%; рост запросов от +99% до +303%.</li>
+                <li class="result-key">Спецпроекты с Т-Банком: рост в штуках до +188%, прирост в рублях до +121%, средний чек до +14%, ROMI до 210%.</li>
+              </ul>
+            </section>
+            <section class="gallery fitness-gallery" data-gallery="fitness" aria-label="Видео и креативы Fitness Shock">
+              <div class="gallery-track">
+                <figure class="gallery-slide is-active" data-slide data-video-slide>
+                  <video class="fitness-video" poster="assets/Заглушка.png" controls muted playsinline autoplay loop preload="auto" aria-label="Видео кампании Fitness Shock"><source src="assets/images/fitness-video.mp4" type="video/mp4">Ваш браузер не поддерживает воспроизведение видео.</video>
+                </figure>
+                <figure class="gallery-slide" data-slide><img src="assets/images/fitness-media-2.png" width="375" height="636" alt="Креатив Fitness Shock для Wildberries" loading="lazy" decoding="async" data-lightbox></figure>
+              </div>
+              <button class="zoom-button gallery-zoom" type="button" data-open-image aria-label="Увеличить изображение Fitness Shock"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6"></path></svg></button>
+              <div class="gallery-controls"><button type="button" data-gallery-prev aria-label="Предыдущее изображение Fitness Shock">←</button><span data-gallery-index>01 / 02</span><button type="button" data-gallery-next aria-label="Следующее изображение Fitness Shock">→</button></div>
+            </section>
+          </div>
+          <button class="panel-tab" type="button" data-panel-open="panel-fitness"><span class="panel-tab-label">CRM рассылки</span><span class="panel-tab-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></span></button>
+        </div>
+      </section>
+    </section>
+
+    <section class="contact section" id="contacts" aria-label="Контакты">
+      <div class="contact-inner">
+        <p class="eyebrow">Открыта к новым задачам</p>
+        <p class="contact-lead">Готова рассказать подробнее о любом проекте — покажу цифры, логику и решения.</p>
+        <div class="contact-actions">
+          <button class="contact-button contact-email" type="button" data-copy-email="artb_eivanova@mail.ru">artb_eivanova@mail.ru <span class="copy-hint" aria-hidden="true">нажми, чтобы скопировать</span><span class="copy-note" aria-hidden="true">Скопировано</span></button>
+          <a class="contact-button" href="https://t.me/Janeivajhon" target="_blank" rel="noreferrer">Telegram <span aria-hidden="true">↗</span></a>
+          <a class="contact-button" href="https://wa.me/79168287125" target="_blank" rel="noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
+        </div>
+        <a class="contact-phone" href="tel:+79168287125">+7 (916) 828-71-25</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>Иванова Евгения · маркетинг</span><a href="#top">К началу ↑</a></footer>
+
+  <div class="slide-panel" id="panel-bk" hidden aria-hidden="true" role="dialog" aria-labelledby="panel-bk-title">
+      <button class="panel-back" type="button" data-panel-close aria-label="Вернуться на предыдущий экран"><span class="panel-back-arrow" aria-hidden="true">←</span><span class="panel-back-label">Предыдущий кейс</span></button>
+    <div class="panel-backdrop" data-panel-close></div>
+    <div class="panel-frame">
+      <div class="panel-layer panel-layer-bg" aria-hidden="true"></div>
+      <div class="panel-layer panel-layer-head">
+        <p class="eyebrow">Burger King · CRM</p>
+        <h2 class="panel-title" id="panel-bk-title">Email-рассылка</h2>
+        <p class="panel-subtitle">Базовые типы писем</p>
+        <p class="panel-metrics">Метрики: <strong>Open Rate, CTR, Unsubscribe Rate</strong></p>
+      </div>
+      <div class="panel-layer panel-layer-body">
+            <div class="email-layout">
+              <div class="email-table-wrap">
+                <table class="data-table email-table">
+                  <thead><tr><th scope="col">Письмо</th><th scope="col">Цель</th><th scope="col">Метрика</th></tr></thead>
+                  <tbody>
+                    <tr><td>«Твой бонус после регистрации»</td><td>Довести клиента до первой покупки</td><td>Конверсия в первую покупку</td></tr>
+                    <tr><td>«Переход на следующий уровень»</td><td>Увеличить частоту и сумму покупок</td><td>Доля клиентов, перешедших на следующий уровень</td></tr>
+                    <tr><td>«+10% бонусов на день рождения»</td><td>Стимулировать визит во время акции</td><td>Визиты в период действия, выкуп бонусов</td></tr>
+                    <tr><td>«Больше бонусов при пополнении»</td><td>Стимулировать предварительную оплату</td><td>Пополнения от 1 000 ₽, средний чек пополнения</td></tr>
+                    <tr><td>Акции, предложения, новинки, челленджи</td><td>Поддерживать интерес и частоту заказов</td><td>Конверсия в заказ; доля участников, получивших подарок</td></tr>
+                    <tr><td>Серия возврата клиента: баллы → скидка</td><td>Вернуть клиента</td><td>Конверсия в заказ на каждой ступени</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="gallery email-gallery" data-gallery="bk-email" aria-label="Примеры email-рассылок">
+                <div class="gallery-track">
+                  <figure class="gallery-slide is-active" data-slide><img src="assets/images/email_welcome_v1.png" width="1773" height="1127" alt="Письмо после регистрации в программе лояльности" loading="lazy" decoding="async" data-lightbox></figure>
+                  <figure class="gallery-slide" data-slide><img src="assets/images/email_upsell_v2.png" width="1773" height="1127" alt="Письмо о бонусах при пополнении карты" loading="lazy" decoding="async" data-lightbox></figure>
+                </div>
+                <div class="gallery-controls"><button type="button" data-gallery-prev aria-label="Предыдущее письмо">←</button><span data-gallery-index>01 / 02</span><button type="button" data-gallery-next aria-label="Следующее письмо">→</button></div>
+              </div>
+            </div>
+      </div>
+      <button class="panel-close" type="button" data-panel-close aria-label="Закрыть">×</button>
+    </div>
+  </div>
+
+  <div class="slide-panel" id="panel-ozon" hidden aria-hidden="true" role="dialog" aria-labelledby="panel-ozon-title">
+      <button class="panel-back" type="button" data-panel-close aria-label="Вернуться на предыдущий экран"><span class="panel-back-arrow" aria-hidden="true">←</span><span class="panel-back-label">Предыдущий кейс</span></button>
+    <div class="panel-backdrop" data-panel-close></div>
+    <div class="panel-frame">
+      <div class="panel-layer panel-layer-bg" aria-hidden="true"></div>
+      <div class="panel-layer panel-layer-head">
+        <p class="eyebrow">Ozon Fresh · CRM</p>
+        <h2 class="panel-title" id="panel-ozon-title">CRM-коммуникации</h2>
+        
+      </div>
+      <div class="panel-layer panel-layer-body">
+<section class="crm-table-block panel-table-block" id="ozon-crm-scheme" aria-label="Схема цепочки писем Ozon Fresh">
+  <div class="crm-flow">
+    <article class="flow-card flow-card--start">
+      <h4>Скидка на первый заказ</h4>
+      <p>Промокод к первой корзине. Дедлайн — 72 часа.</p>
+      <p class="flow-goal">Цель: превратить в покупателя</p>
+    </article>
+
+    <div class="flow-branch" aria-hidden="true">
+      <span class="flow-pill flow-pill--yes">✔ купил</span>
+      <span class="flow-pill flow-pill--no">✖ не купил</span>
+    </div>
+
+    <div class="flow-branches">
+      <div class="flow-col flow-col--bought">
+        <article class="flow-card flow-card--green">
+          <h4>Спасибо за заказ</h4>
+          <p>Ценности сервиса и запрос отзывов.</p>
+        </article>
+        <span class="flow-sep" aria-hidden="true">↓</span>
+        <article class="flow-card flow-card--green">
+          <h4>Триггерные письма, письма по сегментам</h4>
+          <p>Дальше клиент живёт в триггерах и сегментных цепочках — полосы ниже.</p>
+        </article>
+      </div>
+      <div class="flow-col flow-col--not-bought">
+        <article class="flow-card flow-card--orange">
+          <h4>Ваша скидка сгорит через 48 часов</h4>
+          <p>Таймер + напоминание: корзина сохранена, но промокод истекает.</p>
+          <p class="flow-goal">Цель: страх до дедлайна</p>
+        </article>
+        <span class="flow-sep" aria-hidden="true">↓</span>
+        <article class="flow-card flow-card--orange">
+          <h4>Может, начнём с малого?</h4>
+          <p>Хит недели: молоко, хлеб, кефир, подсолнечное масло и скорость доставки.</p>
+          <p class="flow-goal">Цель: снять страх перед покупкой</p>
+        </article>
+        <span class="flow-sep" aria-hidden="true">↓</span>
+        <article class="flow-card flow-card--orange">
+          <h4>Последнее письмо — прощальное</h4>
+          <p>Бесплатная доставка и удобная скидка +10% — последний шанс.</p>
+          <p class="flow-goal">Цель: оставить последнее слово — дальше пауза</p>
+        </article>
+      </div>
+    </div>
+
+    <article class="flow-card flow-result">
+      <span class="flow-pill flow-pill--yes">✔ купил</span>
+      <p><strong>Человек попадает в верхний блок — в ветку «Купил».</strong></p>
+      <p class="flow-goal">Дальше: «Спасибо за заказ» и триггеры по сегментам.</p>
+    </article>
+  </div>
+
+  <button class="zoom-button crm-flow-zoom" type="button" aria-haspopup="dialog" aria-label="Увеличить схему цепочки писем Ozon Fresh"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6"></path></svg></button>
+
+  <div class="flow-triggers">
+    <h3>⚡ Триггерные письма — запускаются событием</h3>
+    <p class="flow-triggers-sub">Работают параллельно welcome-цепочке. Важно настроить приоритеты: в один день клиенту не приходят два промокода.</p>
+    <div class="flow-trigger-grid">
+      <article class="flow-trigger">
+        <span class="flow-trigger-badge">Через 2 часа / 24 часа</span>
+        <h4>🛒 Брошенная корзина</h4>
+        <p>Через 2 часа — мягкое напоминание: корзина ждёт, продукты могут разобрать кто-то другой. Через 24 часа — промокод 10%.</p>
+        <p class="flow-goal">Цель: вернуть человека к незавершённому заказу</p>
+      </article>
+      <article class="flow-trigger">
+        <span class="flow-trigger-badge">По циклу закупок: 7 / 14 / 30 дней</span>
+        <h4>🥛 «Заканчивается молоко»</h4>
+        <p>Полноценная забота по главному циклу: молоко, яйца, хлеб, кофе. Главный двигатель повторных покупок в продуктах.</p>
+        <p class="flow-goal">Цель: регулярные повторные заказы без скидок</p>
+      </article>
+      <article class="flow-trigger">
+        <span class="flow-trigger-badge">Сразу после изменения цены</span>
+        <h4>📉 Снижение цены</h4>
+        <p>Товар из избранного или истории заказов подешевел: «сироп, который вы смотрели, теперь на 25% дешевле».</p>
+        <p class="flow-goal">Цель: конвертация «отложенного» в заказ</p>
+      </article>
+      <article class="flow-trigger">
+        <span class="flow-trigger-badge">При сбое в моменте риска</span>
+        <h4>🚚 Задержка доставки</h4>
+        <p>Извинение + честный новый срок + компенсация (баллы или купон). Превращаем негатив в доверие.</p>
+        <p class="flow-goal">Цель: спасти лояльность в проблемной точке</p>
+      </article>
+      <article class="flow-trigger">
+        <span class="flow-trigger-badge">После заказа</span>
+        <h4>🧀 Cross-sale</h4>
+        <p>Допродажа к купленному: «к пасте — соус». Пример: купили пасту — через пару дней предлагаем соус, пармезан и оливковое масло. Подбор — по составу корзины.</p>
+        <p class="flow-goal">Цель: рост среднего чека без скидок «в лоб»</p>
+      </article>
+    </div>
+  </div>
+</section>
+    <section class="gallery ozon-gallery" data-gallery="ozon" aria-label="Витрина и CRM-коммуникации Ozon">
+                    <div class="gallery-track">
+                                            <figure class="gallery-slide" data-slide><img src="assets/ozon-first-order.png" width="629" height="623" alt="Предложение −500 ₽ для первого заказа Ozon Fresh" loading="lazy" decoding="async" data-lightbox></figure>
+                      <figure class="gallery-slide" data-slide><img src="assets/ozon-crm-trigger.png" width="1021" height="583" alt="Триггерное письмо Ozon о товарах в корзине" loading="lazy" decoding="async" data-lightbox></figure>
+                    </div>
+                    <button class="zoom-button gallery-zoom" type="button" data-open-image aria-label="Увеличить изображение Ozon"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6"></path></svg></button>
+                    <div class="gallery-controls"><button type="button" data-gallery-prev aria-label="Предыдущее изображение Ozon">←</button><span data-gallery-index>01 / 02</span><button type="button" data-gallery-next aria-label="Следующее изображение Ozon">→</button></div>
+                  </section>
+      </div>
+      <button class="panel-close" type="button" data-panel-close aria-label="Закрыть">×</button>
+    </div>
+  </div>
+
+  <div class="slide-panel" id="panel-fitness" hidden aria-hidden="true" role="dialog" aria-labelledby="panel-fitness-title">
+      <button class="panel-back" type="button" data-panel-close aria-label="Вернуться на предыдущий экран"><span class="panel-back-arrow" aria-hidden="true">←</span><span class="panel-back-label">Предыдущий кейс</span></button>
+    <div class="panel-backdrop" data-panel-close></div>
+    <div class="panel-frame">
+      <div class="panel-layer panel-layer-bg" aria-hidden="true"></div>
+      <div class="panel-layer panel-layer-head">
+        <p class="eyebrow">Fitness Shock · CRM</p>
+        <h2 class="panel-title" id="panel-fitness-title">CRM-коммуникации</h2>
+        
+      </div>
+      <div class="panel-layer panel-layer-body">
+<table class="data-table fitness-table">
+                      <thead><tr><th scope="col">Сегмент</th><th scope="col">Цель</th><th scope="col">Метрика</th></tr></thead>
+                      <tbody>
+                        <tr><td>Конкуренты</td><td>Переключение с бренда</td><td>Конверсия в заказ</td></tr>
+                        <tr><td>Покупатели категории</td><td>Анонс акций</td><td>Конверсия в заказ</td></tr>
+                        <tr><td>Лояльные, спящие</td><td>Стимул к покупке, средний чек, реактивация</td><td>Конверсия в заказ, средний чек, % реактивации</td></tr>
+                      </tbody>
+                    </table>
+    <section class="gallery fitness-crm-gallery" data-gallery="fitness-crm" aria-label="CRM-коммуникации Fitness Shock">
+                    <div class="gallery-track">
+                      <figure class="gallery-slide is-active" data-slide><img src="assets/Карусель_FS1.png" width="426" height="428" alt="Рассылка Fitness Shock: мы скучаем по вам, скидка 15% по промокоду SHOCK15" loading="lazy" decoding="async" data-lightbox></figure>
+                      <figure class="gallery-slide" data-slide><img src="assets/Карусель_FS2.png" width="562" height="395" alt="Рассылка Fitness Shock: протеиновые десерты, скидка 10% по промокоду SHOCK10" loading="lazy" decoding="async" data-lightbox></figure>
+                      <figure class="gallery-slide" data-slide><img src="assets/fs-avg-check.png" width="629" height="623" alt="Предложение Fitness Shock для роста среднего чека" loading="lazy" decoding="async" data-lightbox></figure>
+                    </div>
+                    <button class="zoom-button gallery-zoom" type="button" data-open-image aria-label="Увеличить изображение CRM Fitness Shock"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6"></path></svg></button>
+                    <div class="gallery-controls"><button type="button" data-gallery-prev aria-label="Предыдущее изображение CRM Fitness Shock">←</button><span data-gallery-index>01 / 03</span><button type="button" data-gallery-next aria-label="Следующее изображение CRM Fitness Shock">→</button></div>
+                  </section>
+      </div>
+      <button class="panel-close" type="button" data-panel-close aria-label="Закрыть">×</button>
+    </div>
+  </div>
+
+  <!-- Лайтбокс получает изображения текущей галереи и поддерживает клавиатурные стрелки. -->
+  <div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+    <button class="lightbox-close" type="button" aria-label="Закрыть просмотр">×</button>
+    <button class="lightbox-arrow lightbox-prev" type="button" data-lightbox-prev aria-label="Предыдущее изображение">←</button>
+    <img class="lightbox-image" alt=""><video class="lightbox-video" controls playsinline hidden></video>
+    <button class="lightbox-arrow lightbox-next" type="button" data-lightbox-next aria-label="Следующее изображение">→</button>
+  </div>
+
+  <!-- Лупа схемы Ozon: увеличенный просмотр. Логика встроена ниже, внешний crm-flow.js не нужен. -->
+  <div class="crm-flow-lightbox" hidden role="dialog" aria-modal="true" aria-label="Схема цепочки писем Ozon Fresh в увеличенном виде">
+    <div class="crm-flow-lightbox-inner"></div>
+    <button class="crm-flow-lightbox-close" type="button" aria-label="Закрыть увеличенную схему">×</button>
+  </div>
+
+  <script>
+  (function () {
+    var zoomButton = document.querySelector('.crm-flow-zoom');
+    var lightbox = document.querySelector('.crm-flow-lightbox');
+    if (!zoomButton || !lightbox || zoomButton.dataset.flowZoomBound) return;
+    zoomButton.dataset.flowZoomBound = '1';
+
+    var inner = lightbox.querySelector('.crm-flow-lightbox-inner');
+    var source = document.getElementById('ozon-crm-scheme');
+    if (source) {
+      var clone = source.cloneNode(true);
+      clone.removeAttribute('id');
+      var extraZoom = clone.querySelector('.crm-flow-zoom');
+      if (extraZoom) extraZoom.remove();
+      inner.appendChild(clone);
+    }
+
+    var closeButton = lightbox.querySelector('.crm-flow-lightbox-close');
+
+    function openLightbox() {
+      lightbox.hidden = false;
+      requestAnimationFrame(function () { lightbox.classList.add('is-open'); });
+      document.documentElement.style.overflow = 'hidden';
+      if (closeButton) closeButton.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('is-open');
+      document.documentElement.style.overflow = '';
+      window.setTimeout(function () { lightbox.hidden = true; }, 240);
+      zoomButton.focus();
+    }
+
+    zoomButton.addEventListener('click', openLightbox);
+    if (closeButton) closeButton.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function (event) {
+      if (event.target === lightbox || event.target === inner) closeLightbox();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !lightbox.hidden) closeLightbox();
+    });
+  })();
+  </script>
+</body>
+</html>

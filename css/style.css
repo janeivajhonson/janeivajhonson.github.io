@@ -1,0 +1,1662 @@
+/* Система оформления: одна системная гарнитура, чистая сетка и акценты брендов. */
+:root {
+  --font: Arial, "Helvetica Neue", sans-serif;
+  --ink: #17191e;
+  --paper: #ececea;
+  --gutter: clamp(24px, 6.5vw, 112px);
+  --bk-red: #e4002b;
+  --bk-gold: #f3ba32;
+  --bk-cream: #fff3e4;
+  --ozon-teal: #00b5cb;
+  --ozon-deep: #06373d;
+  --ozon-coral: #f61131;
+  --fitness-purple: #b08cd9;
+  --fitness-ink: #39233f;
+  --fitness-cream: #f4e5cf;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+body { margin: 0; overflow-x: hidden; background: var(--paper); color: var(--ink); font: 16px/1.5 var(--font); }
+img, video { max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; }
+.section { position: relative; min-height: 100vh; min-height: 100svh; }
+.skip-link { position: fixed; z-index: 100; top: 8px; left: 8px; padding: 12px 16px; transform: translateY(-150%); background: white; color: var(--ink); }
+.skip-link:focus { transform: translateY(0); }
+.eyebrow { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+
+/* Навигация в шапке вынесена вправо, как в референсе. */
+.site-header { position: absolute; z-index: 20; top: 0; right: 0; display: flex; width: 100%; min-height: 82px; align-items: center; justify-content: flex-end; padding: 0 var(--gutter); }
+.site-nav { display: flex; align-items: center; gap: clamp(24px, 4vw, 64px); }
+.site-nav a { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-decoration: none; text-transform: uppercase; }
+.site-nav a:hover, .site-nav a:focus-visible { color: var(--bk-red); }
+
+/* Хиро: сетка мозаики обрезается по альфа-маске исходной фотографии. */
+.hero { min-height: 100vh; min-height: 100svh; overflow: hidden; background: var(--paper); }
+.hero-name { position: absolute; z-index: 5; top: clamp(96px, 11vh, 132px); left: var(--gutter); margin: 0; font-size: clamp(19px, 2.2vw, 30px); font-weight: 800; letter-spacing: -.055em; }
+.hero-title { position: absolute; z-index: 4; top: clamp(145px, 19vh, 220px); left: var(--gutter); max-width: 48vw; margin: 0; font-size: clamp(42px, 7.2vw, 104px); font-weight: 900; line-height: .9; letter-spacing: -.085em; }
+.hero-disciplines { position: absolute; z-index: 5; top: 41%; left: var(--gutter); display: grid; width: min(390px, 36vw); gap: clamp(28px, 4.2vh, 52px); }
+.discipline { width: fit-content; color: #25272c; font-weight: 800; line-height: 1.02; letter-spacing: -.055em; transition: color .2s ease, transform .2s ease; }
+.discipline:hover { color: var(--bk-red); transform: translateX(7px); }
+.discipline-ecommerce { margin-left: 24%; font-size: clamp(17px, 2vw, 27px); }
+.discipline-fmcg { margin-left: 8%; font-size: clamp(21px, 2.5vw, 34px); }
+.discipline-restaurant { margin-left: 0; font-size: clamp(16px, 1.9vw, 25px); }
+.hero-figure { position: absolute; z-index: 2; top: 53%; left: 65%; width: auto; height: min(78svh, 820px); aspect-ratio: 848 / 1232; transform: translate(-50%, -50%); }
+.hero-mosaic { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(8, 1fr); gap: 6px; overflow: hidden; background-color: #b7a89d; background-image: linear-gradient(135deg, rgb(255 255 255 / 22%), transparent 48%), repeating-linear-gradient(0deg, rgb(35 31 29 / 7%) 0 1px, transparent 1px 18px); -webkit-mask-image: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20848%201232%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M322%2C30%20L304%2C36%20L292%2C42%20L282%2C48%20L272%2C54%20L264%2C60%20L258%2C66%20L252%2C72%20L246%2C78%20L242%2C84%20L236%2C90%20L234%2C96%20L230%2C102%20L228%2C108%20L224%2C114%20L222%2C120%20L220%2C126%20L218%2C132%20L216%2C138%20L214%2C144%20L212%2C150%20L208%2C156%20L206%2C162%20L206%2C168%20L202%2C174%20L200%2C180%20L198%2C186%20L198%2C192%20L196%2C198%20L194%2C204%20L192%2C210%20L190%2C216%20L190%2C222%20L188%2C228%20L188%2C234%20L188%2C240%20L188%2C246%20L188%2C252%20L190%2C258%20L192%2C264%20L194%2C270%20L196%2C276%20L196%2C282%20L196%2C288%20L194%2C294%20L192%2C300%20L190%2C306%20L186%2C312%20L182%2C318%20L176%2C324%20L170%2C330%20L166%2C336%20L160%2C342%20L156%2C348%20L154%2C354%20L154%2C360%20L152%2C366%20L152%2C372%20L152%2C378%20L152%2C384%20L152%2C390%20L154%2C396%20L158%2C402%20L160%2C408%20L162%2C414%20L162%2C420%20L162%2C426%20L164%2C432%20L162%2C438%20L166%2C444%20L172%2C450%20L166%2C456%20L160%2C462%20L158%2C468%20L158%2C474%20L162%2C480%20L168%2C486%20L170%2C492%20L170%2C498%20L168%2C504%20L158%2C510%20L150%2C516%20L142%2C522%20L136%2C528%20L130%2C534%20L124%2C540%20L120%2C546%20L114%2C552%20L110%2C558%20L106%2C564%20L102%2C570%20L98%2C576%20L96%2C582%20L96%2C588%20L96%2C594%20L94%2C600%20L94%2C606%20L96%2C612%20L96%2C618%20L96%2C624%20L96%2C630%20L96%2C636%20L96%2C642%20L98%2C648%20L100%2C654%20L100%2C660%20L100%2C666%20L100%2C672%20L100%2C678%20L100%2C684%20L100%2C690%20L102%2C696%20L102%2C702%20L100%2C708%20L100%2C714%20L100%2C720%20L100%2C726%20L100%2C732%20L100%2C738%20L100%2C744%20L100%2C750%20L100%2C756%20L100%2C762%20L100%2C768%20L100%2C774%20L100%2C780%20L100%2C786%20L102%2C792%20L102%2C798%20L102%2C804%20L102%2C810%20L102%2C816%20L102%2C822%20L104%2C828%20L104%2C834%20L106%2C840%20L106%2C846%20L106%2C852%20L98%2C858%20L96%2C864%20L98%2C870%20L106%2C876%20L106%2C882%20L106%2C888%20L108%2C894%20L106%2C900%20L102%2C906%20L98%2C912%20L96%2C918%20L96%2C924%20L98%2C930%20L102%2C936%20L104%2C942%20L104%2C948%20L108%2C954%20L112%2C960%20L114%2C966%20L116%2C972%20L118%2C978%20L124%2C984%20L128%2C990%20L128%2C996%20L130%2C1002%20L136%2C1008%20L146%2C1014%20L148%2C1020%20L150%2C1026%20L152%2C1032%20L156%2C1038%20L158%2C1044%20L162%2C1050%20L166%2C1056%20L172%2C1062%20L180%2C1068%20L184%2C1074%20L186%2C1080%20L188%2C1086%20L186%2C1092%20L184%2C1098%20L182%2C1104%20L180%2C1110%20L176%2C1116%20L174%2C1122%20L172%2C1128%20L170%2C1134%20L166%2C1140%20L162%2C1146%20L156%2C1152%20L150%2C1158%20L146%2C1164%20L142%2C1170%20L140%2C1176%20L138%2C1182%20L156%2C1188%20L156%2C1194%20L154%2C1200%20L152%2C1206%20L152%2C1212%20L150%2C1218%20L148%2C1224%20L146%2C1230%20L756%2C1230%20L754%2C1224%20L754%2C1218%20L752%2C1212%20L752%2C1206%20L752%2C1200%20L752%2C1194%20L750%2C1188%20L750%2C1182%20L750%2C1176%20L750%2C1170%20L750%2C1164%20L748%2C1158%20L748%2C1152%20L746%2C1146%20L746%2C1140%20L744%2C1134%20L744%2C1128%20L742%2C1122%20L742%2C1116%20L742%2C1110%20L740%2C1104%20L740%2C1098%20L738%2C1092%20L738%2C1086%20L736%2C1080%20L734%2C1074%20L734%2C1068%20L732%2C1062%20L732%2C1056%20L730%2C1050%20L730%2C1044%20L728%2C1038%20L728%2C1032%20L726%2C1026%20L724%2C1020%20L722%2C1014%20L722%2C1008%20L720%2C1002%20L720%2C996%20L722%2C990%20L728%2C984%20L732%2C978%20L738%2C972%20L740%2C966%20L742%2C960%20L744%2C954%20L744%2C948%20L746%2C942%20L746%2C936%20L746%2C930%20L748%2C924%20L748%2C918%20L748%2C912%20L748%2C906%20L748%2C900%20L750%2C894%20L750%2C888%20L752%2C882%20L752%2C876%20L752%2C870%20L752%2C864%20L752%2C858%20L754%2C852%20L754%2C846%20L754%2C840%20L754%2C834%20L756%2C828%20L758%2C822%20L758%2C816%20L760%2C810%20L760%2C804%20L760%2C798%20L762%2C792%20L762%2C786%20L762%2C780%20L764%2C774%20L764%2C768%20L764%2C762%20L762%2C756%20L762%2C750%20L760%2C744%20L758%2C738%20L756%2C732%20L754%2C726%20L752%2C720%20L752%2C714%20L750%2C708%20L748%2C702%20L746%2C696%20L744%2C690%20L742%2C684%20L740%2C678%20L736%2C672%20L734%2C666%20L732%2C660%20L732%2C654%20L730%2C648%20L730%2C642%20L728%2C636%20L728%2C630%20L726%2C624%20L726%2C618%20L724%2C612%20L724%2C606%20L722%2C600%20L722%2C594%20L720%2C588%20L720%2C582%20L720%2C576%20L718%2C570%20L718%2C564%20L716%2C558%20L716%2C552%20L714%2C546%20L714%2C540%20L714%2C534%20L712%2C528%20L712%2C522%20L712%2C516%20L710%2C510%20L708%2C504%20L704%2C498%20L704%2C492%20L702%2C486%20L700%2C480%20L696%2C474%20L692%2C468%20L686%2C462%20L678%2C456%20L666%2C450%20L654%2C444%20L640%2C438%20L616%2C432%20L604%2C426%20L602%2C420%20L604%2C414%20L606%2C408%20L606%2C402%20L602%2C396%20L590%2C390%20L578%2C384%20L566%2C378%20L562%2C372%20L564%2C366%20L566%2C360%20L568%2C354%20L570%2C348%20L570%2C342%20L570%2C336%20L568%2C330%20L562%2C324%20L562%2C318%20L564%2C312%20L566%2C306%20L568%2C300%20L568%2C294%20L566%2C288%20L566%2C282%20L562%2C276%20L558%2C270%20L554%2C264%20L548%2C258%20L542%2C252%20L536%2C246%20L532%2C240%20L526%2C234%20L522%2C228%20L520%2C222%20L516%2C216%20L516%2C210%20L514%2C204%20L514%2C198%20L512%2C192%20L510%2C186%20L510%2C180%20L508%2C174%20L508%2C168%20L506%2C162%20L504%2C156%20L502%2C150%20L500%2C144%20L498%2C138%20L494%2C132%20L492%2C126%20L490%2C120%20L486%2C114%20L484%2C108%20L480%2C102%20L476%2C96%20L472%2C90%20L470%2C84%20L464%2C78%20L460%2C72%20L454%2C66%20L448%2C60%20L440%2C54%20L434%2C48%20L424%2C42%20L412%2C36%20L366%2C30%20Z%22%2F%3E%3C%2Fsvg%3E'); mask-image: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20848%201232%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M322%2C30%20L304%2C36%20L292%2C42%20L282%2C48%20L272%2C54%20L264%2C60%20L258%2C66%20L252%2C72%20L246%2C78%20L242%2C84%20L236%2C90%20L234%2C96%20L230%2C102%20L228%2C108%20L224%2C114%20L222%2C120%20L220%2C126%20L218%2C132%20L216%2C138%20L214%2C144%20L212%2C150%20L208%2C156%20L206%2C162%20L206%2C168%20L202%2C174%20L200%2C180%20L198%2C186%20L198%2C192%20L196%2C198%20L194%2C204%20L192%2C210%20L190%2C216%20L190%2C222%20L188%2C228%20L188%2C234%20L188%2C240%20L188%2C246%20L188%2C252%20L190%2C258%20L192%2C264%20L194%2C270%20L196%2C276%20L196%2C282%20L196%2C288%20L194%2C294%20L192%2C300%20L190%2C306%20L186%2C312%20L182%2C318%20L176%2C324%20L170%2C330%20L166%2C336%20L160%2C342%20L156%2C348%20L154%2C354%20L154%2C360%20L152%2C366%20L152%2C372%20L152%2C378%20L152%2C384%20L152%2C390%20L154%2C396%20L158%2C402%20L160%2C408%20L162%2C414%20L162%2C420%20L162%2C426%20L164%2C432%20L162%2C438%20L166%2C444%20L172%2C450%20L166%2C456%20L160%2C462%20L158%2C468%20L158%2C474%20L162%2C480%20L168%2C486%20L170%2C492%20L170%2C498%20L168%2C504%20L158%2C510%20L150%2C516%20L142%2C522%20L136%2C528%20L130%2C534%20L124%2C540%20L120%2C546%20L114%2C552%20L110%2C558%20L106%2C564%20L102%2C570%20L98%2C576%20L96%2C582%20L96%2C588%20L96%2C594%20L94%2C600%20L94%2C606%20L96%2C612%20L96%2C618%20L96%2C624%20L96%2C630%20L96%2C636%20L96%2C642%20L98%2C648%20L100%2C654%20L100%2C660%20L100%2C666%20L100%2C672%20L100%2C678%20L100%2C684%20L100%2C690%20L102%2C696%20L102%2C702%20L100%2C708%20L100%2C714%20L100%2C720%20L100%2C726%20L100%2C732%20L100%2C738%20L100%2C744%20L100%2C750%20L100%2C756%20L100%2C762%20L100%2C768%20L100%2C774%20L100%2C780%20L100%2C786%20L102%2C792%20L102%2C798%20L102%2C804%20L102%2C810%20L102%2C816%20L102%2C822%20L104%2C828%20L104%2C834%20L106%2C840%20L106%2C846%20L106%2C852%20L98%2C858%20L96%2C864%20L98%2C870%20L106%2C876%20L106%2C882%20L106%2C888%20L108%2C894%20L106%2C900%20L102%2C906%20L98%2C912%20L96%2C918%20L96%2C924%20L98%2C930%20L102%2C936%20L104%2C942%20L104%2C948%20L108%2C954%20L112%2C960%20L114%2C966%20L116%2C972%20L118%2C978%20L124%2C984%20L128%2C990%20L128%2C996%20L130%2C1002%20L136%2C1008%20L146%2C1014%20L148%2C1020%20L150%2C1026%20L152%2C1032%20L156%2C1038%20L158%2C1044%20L162%2C1050%20L166%2C1056%20L172%2C1062%20L180%2C1068%20L184%2C1074%20L186%2C1080%20L188%2C1086%20L186%2C1092%20L184%2C1098%20L182%2C1104%20L180%2C1110%20L176%2C1116%20L174%2C1122%20L172%2C1128%20L170%2C1134%20L166%2C1140%20L162%2C1146%20L156%2C1152%20L150%2C1158%20L146%2C1164%20L142%2C1170%20L140%2C1176%20L138%2C1182%20L156%2C1188%20L156%2C1194%20L154%2C1200%20L152%2C1206%20L152%2C1212%20L150%2C1218%20L148%2C1224%20L146%2C1230%20L756%2C1230%20L754%2C1224%20L754%2C1218%20L752%2C1212%20L752%2C1206%20L752%2C1200%20L752%2C1194%20L750%2C1188%20L750%2C1182%20L750%2C1176%20L750%2C1170%20L750%2C1164%20L748%2C1158%20L748%2C1152%20L746%2C1146%20L746%2C1140%20L744%2C1134%20L744%2C1128%20L742%2C1122%20L742%2C1116%20L742%2C1110%20L740%2C1104%20L740%2C1098%20L738%2C1092%20L738%2C1086%20L736%2C1080%20L734%2C1074%20L734%2C1068%20L732%2C1062%20L732%2C1056%20L730%2C1050%20L730%2C1044%20L728%2C1038%20L728%2C1032%20L726%2C1026%20L724%2C1020%20L722%2C1014%20L722%2C1008%20L720%2C1002%20L720%2C996%20L722%2C990%20L728%2C984%20L732%2C978%20L738%2C972%20L740%2C966%20L742%2C960%20L744%2C954%20L744%2C948%20L746%2C942%20L746%2C936%20L746%2C930%20L748%2C924%20L748%2C918%20L748%2C912%20L748%2C906%20L748%2C900%20L750%2C894%20L750%2C888%20L752%2C882%20L752%2C876%20L752%2C870%20L752%2C864%20L752%2C858%20L754%2C852%20L754%2C846%20L754%2C840%20L754%2C834%20L756%2C828%20L758%2C822%20L758%2C816%20L760%2C810%20L760%2C804%20L760%2C798%20L762%2C792%20L762%2C786%20L762%2C780%20L764%2C774%20L764%2C768%20L764%2C762%20L762%2C756%20L762%2C750%20L760%2C744%20L758%2C738%20L756%2C732%20L754%2C726%20L752%2C720%20L752%2C714%20L750%2C708%20L748%2C702%20L746%2C696%20L744%2C690%20L742%2C684%20L740%2C678%20L736%2C672%20L734%2C666%20L732%2C660%20L732%2C654%20L730%2C648%20L730%2C642%20L728%2C636%20L728%2C630%20L726%2C624%20L726%2C618%20L724%2C612%20L724%2C606%20L722%2C600%20L722%2C594%20L720%2C588%20L720%2C582%20L720%2C576%20L718%2C570%20L718%2C564%20L716%2C558%20L716%2C552%20L714%2C546%20L714%2C540%20L714%2C534%20L712%2C528%20L712%2C522%20L712%2C516%20L710%2C510%20L708%2C504%20L704%2C498%20L704%2C492%20L702%2C486%20L700%2C480%20L696%2C474%20L692%2C468%20L686%2C462%20L678%2C456%20L666%2C450%20L654%2C444%20L640%2C438%20L616%2C432%20L604%2C426%20L602%2C420%20L604%2C414%20L606%2C408%20L606%2C402%20L602%2C396%20L590%2C390%20L578%2C384%20L566%2C378%20L562%2C372%20L564%2C366%20L566%2C360%20L568%2C354%20L570%2C348%20L570%2C342%20L570%2C336%20L568%2C330%20L562%2C324%20L562%2C318%20L564%2C312%20L566%2C306%20L568%2C300%20L568%2C294%20L566%2C288%20L566%2C282%20L562%2C276%20L558%2C270%20L554%2C264%20L548%2C258%20L542%2C252%20L536%2C246%20L532%2C240%20L526%2C234%20L522%2C228%20L520%2C222%20L516%2C216%20L516%2C210%20L514%2C204%20L514%2C198%20L512%2C192%20L510%2C186%20L510%2C180%20L508%2C174%20L508%2C168%20L506%2C162%20L504%2C156%20L502%2C150%20L500%2C144%20L498%2C138%20L494%2C132%20L492%2C126%20L490%2C120%20L486%2C114%20L484%2C108%20L480%2C102%20L476%2C96%20L472%2C90%20L470%2C84%20L464%2C78%20L460%2C72%20L454%2C66%20L448%2C60%20L440%2C54%20L434%2C48%20L424%2C42%20L412%2C36%20L366%2C30%20Z%22%2F%3E%3C%2Fsvg%3E'); mask-mode: alpha; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.mosaic-tile { position: relative; display: grid; min-width: 0; min-height: 0; overflow: hidden; place-items: center; border: 1px solid rgb(255 255 255 / 55%); }
+
+.mosaic-sand { grid-column: 1 / span 2; grid-row: 4 / span 2; background: #dcc7a8; clip-path: polygon(0 4%, 96% 0, 100% 91%, 7% 100%); }
+
+.mosaic-moss { grid-column: 3 / span 2; grid-row: 4 / span 2; background: #6f7d5c; clip-path: polygon(4% 0, 100% 7%, 96% 100%, 0 94%); }
+
+.mosaic-gold { grid-column: 2 / span 2; grid-row: 6 / span 2; background: #f3ba32; clip-path: polygon(3% 7%, 100% 0, 94% 95%, 4% 100%, 0 45%); }
+.mosaic-tile img { display: block; width: 76%; height: 76%; object-fit: contain; }
+.mosaic-burger img { width: 78%; height: 78%; }
+.mosaic-glaze { grid-column: 2 / span 2; grid-row: 1; background: #494348; clip-path: polygon(5% 0, 100% 8%, 94% 100%, 0 88%); }
+.mosaic-copper { grid-column: 2; grid-row: 2; background: #a64e32; clip-path: polygon(0 7%, 100% 0, 92% 100%, 6% 91%); }
+.mosaic-cream { grid-column: 3; grid-row: 2; background: #e6d6c3; clip-path: polygon(8% 0, 100% 7%, 93% 100%, 0 92%); }
+.mosaic-ink { grid-column: 4; grid-row: 2; background: #26363a; clip-path: polygon(0 0, 100% 8%, 94% 100%, 6% 90%); }
+.mosaic-red { grid-column: 1; grid-row: 3; background: #cf3c30; clip-path: polygon(0 5%, 95% 0, 100% 100%, 7% 92%); }
+.mosaic-turquoise { grid-column: 4; grid-row: 6 / span 2; background: #24adbc; clip-path: polygon(8% 0, 100% 5%, 94% 96%, 0 100%); }
+.mosaic-lilac { grid-column: 2 / span 2; grid-row: 8; background: #875da8; clip-path: polygon(0 6%, 96% 0, 100% 91%, 6% 100%); }
+.hero-face { position: absolute; z-index: 3; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; -webkit-mask-image: linear-gradient(to bottom, #000 0 34%, transparent 42%); mask-image: linear-gradient(to bottom, #000 0 34%, transparent 42%); }
+.hero-photo-fallback { display: none; }
+.hero-scroll { position: absolute; z-index: 8; bottom: 28px; left: var(--gutter); display: inline-flex; align-items: center; gap: 11px; font-size: 10px; font-weight: 800; letter-spacing: .16em; text-decoration: none; text-transform: uppercase; }
+.hero-scroll span { color: var(--bk-red); font-size: 20px; transition: transform .2s ease; }
+.hero-scroll:hover span { transform: translateY(4px); }
+@supports not (mask-image: none) {
+  .hero-mosaic { display: none; }
+  .hero-photo-fallback { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+  .hero-face { display: none; }
+}
+
+/* Общая структура обзорного экрана и ряда показателей. */
+.case { color: #fff; }
+.case-overview { display: flex; min-height: 100vh; min-height: 100svh; align-items: center; padding: clamp(110px, 13vh, 150px) var(--gutter) 64px; }
+.overview-inner, .detail-inner { width: 100%; max-width: 1450px; margin: 0 auto; }
+.overview-heading { margin: 0; }
+.period-label { margin-bottom: clamp(16px, 2.2vh, 26px); }
+.brand-title { margin: 0; font-size: clamp(78px, 13vw, 174px); font-weight: 900; line-height: .84; letter-spacing: -.09em; }
+.overview-subtitle { margin: 24px 0 0; font-size: clamp(13px, 1.25vw, 17px); font-weight: 700; letter-spacing: .04em; }
+.overview-copy { max-width: 1300px; margin: clamp(26px, 4vh, 44px) 0 clamp(30px, 4.5vh, 48px); font-size: clamp(17px, 1.8vw, 25px); font-weight: 500; line-height: 1.35; }
+.overview-metrics { display: grid; gap: 0 clamp(18px, 2.8vw, 42px); }
+.metric-card { display: flex; min-width: 0; min-height: 120px; flex-direction: column; justify-content: center; padding: 15px 0 12px; border-top: 1px solid currentColor; }
+.metric-card strong { display: block; font-size: clamp(21px, 2.5vw, 38px); font-weight: 900; line-height: 1.05; letter-spacing: -.07em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.metric-card span { margin-top: 9px; font-size: 11px; font-weight: 700; line-height: 1.35; }
+.bk-overview { background: #211b19; background-image: radial-gradient(ellipse at 82% 13%, rgb(200 66 40 / 20%), transparent 28%), radial-gradient(ellipse at 18% 83%, rgb(178 110 44 / 13%), transparent 32%); color: var(--bk-cream); }
+.bk-title { color: var(--bk-red); font-size: clamp(84px, 13vw, 178px); }
+.bk-overview .overview-subtitle { margin-top: 46px; color: var(--bk-gold); }
+.bk-overview .overview-copy { max-width: 1380px; }
+.bk-metrics { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+
+.bk-metrics .metric-card:nth-child(2) strong { color: var(--bk-gold); }
+.ozon-overview { background: var(--ozon-teal); color: var(--ozon-deep); }
+.ozon-title { font-size: clamp(108px, 15vw, 204px); }
+.ozon-overview .overview-subtitle { color: #f7f0e5; }
+.ozon-overview .overview-copy { max-width: 1350px; }
+.ozon-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(18px, 2.6vw, 46px); }
+.ozon-metrics .metric-card { min-height: 130px; }
+.ozon-metrics .metric-card strong { color: #f6f1e8; font-size: clamp(27px, 3.6vw, 52px); }
+.fitness-overview { background: var(--fitness-purple); color: var(--fitness-ink); }
+.fitness-title { font-size: clamp(74px, 12vw, 160px); color: #5f3c1e; }
+.fitness-overview .overview-subtitle { color: var(--fitness-cream); }
+.fitness-overview .overview-copy { margin-bottom: clamp(22px, 3vh, 34px); }
+.fitness-result-groups { display: grid; gap: 12px; }
+.fitness-result-row { display: grid; grid-template-columns: minmax(145px, .7fr) repeat(4, minmax(0, 1fr)); align-items: stretch; gap: 0 clamp(12px, 2vw, 28px); }
+.fitness-result-row h3 { align-self: center; margin: 0; font-size: clamp(14px, 1.4vw, 20px); font-weight: 900; line-height: 1.15; }
+.result-metric { min-width: 0; padding: 11px 0 9px; border-top: 1px solid rgb(57 35 63 / 38%); }
+.result-metric strong { display: block; font-size: clamp(18px, 2.1vw, 30px); font-weight: 900; line-height: 1.08; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.result-metric span { display: block; margin-top: 6px; font-size: 10px; font-weight: 700; line-height: 1.25; }
+.fitness-result-row:nth-child(2) { grid-template-columns: minmax(145px, .7fr) repeat(3, minmax(0, 1fr)) minmax(0, 1fr); }
+
+/* Подробности кейсов. Списки, таблицы и изображения остаются в одном экране. */
+.case-detail { position: relative; display: flex; min-height: 100vh; min-height: 100svh; flex-direction: column; justify-content: center; padding: clamp(84px, 10vh, 118px) var(--gutter) 48px; }
+.bk-detail { background-color: #30221d; background-image: radial-gradient(ellipse at 78% 15%, rgb(224 112 46 / 18%), transparent 28%), radial-gradient(ellipse at 10% 85%, rgb(149 52 38 / 16%), transparent 35%); color: var(--bk-cream); }
+.ozon-detail { background: var(--ozon-teal); color: var(--ozon-deep); } /* FIX 2026-12-08: фон выровнен с первым экраном Ozon (было #07aabd) */
+.fitness-detail { background: #b08cd9; color: var(--fitness-ink); }
+.detail-heading { margin-bottom: clamp(22px, 3vh, 34px); }
+.detail-heading .eyebrow { margin-bottom: 10px; opacity: .8; }
+.detail-title { margin: 0; font-size: clamp(38px, 5vw, 70px); font-weight: 900; line-height: .98; letter-spacing: -.075em; }
+.bk-detail-title { font-size: clamp(44px, 6.3vw, 88px); }
+.bk-detail-title span { color: var(--bk-red); }
+.detail-columns { display: grid; width: 100%; gap: clamp(22px, 3.2vw, 48px); }
+.bk-detail-columns { grid-template-columns: minmax(0, .78fr) minmax(0, 1.05fr) minmax(360px, 1.12fr); align-items: start; }
+.detail-list h3, .crm-table-block h3 { margin: 0 0 12px; font-size: clamp(22.5px, 2vw, 29.5px); font-weight: 900; line-height: 1.16; letter-spacing: -.012em; }
+.task-list, .check-list { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.task-list { counter-reset: task; }
+.task-list li, .check-list li { position: relative; padding-left: 25px; font-size: clamp(13.5px, calc(.95vw + 1.5px), 15.5px); font-weight: 500; line-height: 1.46; }
+.task-list li { counter-increment: task; }
+.task-list li::before { position: absolute; top: 0; left: 0; color: var(--bk-gold); font-size: 10px; font-weight: 800; content: counter(task, decimal-leading-zero); }
+.check-list li::before { position: absolute; top: 0; left: 0; color: currentColor; font-size: 15px; font-weight: 900; content: "✓"; }
+.result-key { color: var(--bk-gold); font-weight: 800 !important; }
+.bk-case-image { align-self: center; }
+.image-frame { position: relative; display: grid; min-width: 0; margin: 0; place-items: center; }
+.image-frame img { display: block; width: 100%; max-height: 55vh; object-fit: contain; }
+.bk-case-image img { max-height: 64vh; }
+.zoom-button { position: absolute; right: 10px; bottom: 10px; display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid rgb(255 255 255 / 78%); background: rgb(20 20 20 / 78%); color: #fff; cursor: pointer; transition: background-color .18s ease, transform .18s ease; }
+.zoom-button svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: 1.8; }
+.zoom-button:hover { transform: scale(1.05); background: var(--bk-red); }
+.case-navigation { display: flex; justify-content: space-between; gap: 20px; margin-top: clamp(26px, 4vh, 44px); padding-top: 15px; border-top: 1px solid rgb(255 255 255 / 28%); }
+.case-navigation a { display: grid; gap: 2px; text-decoration: none; }
+.case-navigation span { font-size: 9px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; opacity: .68; }
+.case-navigation strong { font-size: 13px; font-weight: 800; }
+.case-navigation b { padding-left: 7px; color: var(--bk-red); font-size: 18px; }
+.case-previous { margin-right: auto; }
+.case-next { margin-left: auto; text-align: right; }
+.case-email { min-height: 100vh; min-height: 100svh; padding: clamp(90px, 11vh, 130px) var(--gutter) 52px; background: #211b19; color: var(--bk-cream); }
+.email-inner { display: flex; min-height: calc(100vh - 180px); min-height: calc(100svh - 180px); flex-direction: column; justify-content: center; }
+.email-heading .detail-title { color: #fff; }
+.email-subtitle, .email-metrics { margin: 10px 0 0; font-size: 15.5px; }
+.email-subtitle { color: var(--bk-gold); font-weight: 800; }
+.email-metrics strong { color: #fff; }
+.email-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr); align-items: center; gap: clamp(24px, 4vw, 60px); }
+.email-table-wrap { min-width: 0; overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15px; line-height: 1.32; text-align: left; }
+.data-table th, .data-table td { padding: 9px 10px; border-bottom: 1px solid rgb(255 255 255 / 28%); vertical-align: top; }
+.data-table th { color: var(--bk-gold); font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.email-table th:first-child { width: 31%; }
+.email-table th:nth-child(2) { width: 34%; }
+.email-table th:nth-child(3) { width: 35%; }
+
+/* FIX 2026-12-08: подзаголовок панели Email-рассылки — фирменный жёлтый Burger King;
+   зебра в таблице: чётные строки чуть светлее, как в референсе. */
+#panel-bk .panel-subtitle { color: var(--bk-gold); }
+.email-table tbody tr:nth-child(even) { background: rgb(255 255 255 / 5%); }
+.email-gallery { width: 100%; }
+
+/* Слайдеры используют существующие локальные кадры, без подписей под изображениями. */
+.gallery { position: relative; min-width: 0; }
+.gallery-track { position: relative; display: grid; min-height: 0; place-items: center; }
+.gallery-slide { grid-area: 1 / 1; width: 100%; height: 100%; margin: 0; display: grid; place-items: center; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s ease; }
+.gallery-slide.is-active { opacity: 1; visibility: visible; }
+.gallery-slide img { display: block; max-width: 100%; max-height: 44vh; object-fit: contain; cursor: zoom-in; }
+.email-gallery .gallery-track { min-height: 38vh; }
+.email-gallery .gallery-slide img { width: 100%; max-height: 42vh; }
+.gallery-controls { position: relative; display: flex; align-items: center; justify-content: center; gap: 15px; margin-top: 12px; }
+.gallery-controls button { display: grid; width: 40px; height: 38px; place-items: center; border: 1px solid currentColor; background: transparent; color: inherit; font-size: 18px; cursor: pointer; transition: color .18s ease, background-color .18s ease; }
+.gallery-controls button:hover { background: var(--bk-red); color: white; }
+.gallery-controls span { min-width: 52px; font-size: 10px; font-variant-numeric: tabular-nums; text-align: center; }
+.gallery-zoom { top: 8px; right: 8px; bottom: auto; }
+
+/* Ozon: компактный верхний ряд задач и результатов, таблица и слайдер — в нижнем. */
+.ozon-detail .detail-heading { margin-bottom: 18px; }
+.ozon-detail-layout { display: grid; gap: clamp(18px, 2.4vh, 26px); }
+.ozon-detail-lists { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(20px, 3vw, 45px); }
+.ozon-detail .task-list li::before { color: var(--ozon-deep); }
+.ozon-detail .check-list li::before { color: currentColor; }
+.ozon-evidence { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); align-items: center; gap: clamp(20px, 3vw, 44px); }
+.crm-table-block h3 { margin-bottom: 8px; }
+.ozon-table { font-size: 11px; }
+.ozon-table th, .ozon-table td { padding: 7px 8px; border-bottom-color: rgb(6 55 61 / 28%); }
+.ozon-table th { color: var(--ozon-deep); }
+.ozon-table th:first-child { width: 29%; }
+.ozon-table th:nth-child(2) { width: 34%; }
+.ozon-table th:nth-child(3) { width: 37%; }
+.ozon-gallery .gallery-track { min-height: 31vh; }
+.ozon-gallery .gallery-slide img { width: 100%; max-height: 34vh; }
+.ozon-detail .case-navigation { margin-top: 20px; }
+.ozon-detail .case-navigation b { color: var(--ozon-deep); }
+
+/* Fitness Shock: две подписанные группы метрик и единый экран кейса. */
+.fitness-result-row { border-bottom: 1px solid rgb(57 35 63 / 25%); }
+.fitness-detail .task-list li::before { color: var(--fitness-ink); }
+.fitness-check-list .result-key { color: #271a2d; }
+.fitness-detail-layout { display: grid; grid-template-columns: minmax(190px, .72fr) minmax(300px, 1fr) minmax(370px, 1.22fr); align-items: start; gap: clamp(20px, 3vw, 42px); }
+.fitness-media-pair { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 12px; }
+.fitness-video { display: block; width: 100%; max-height: 46vh; object-fit: contain; background: rgb(57 35 63 / 12%); }
+.fitness-gallery .gallery-track { min-height: 44vh; }
+.fitness-gallery .gallery-slide img { width: 100%; max-height: 46vh; }
+.fitness-detail .case-navigation b { color: var(--fitness-ink); }
+
+/* Контакты и футер. */
+.contact { display: flex; min-height: 42vh; min-height: 42svh; align-items: center; padding: clamp(32px, 5vh, 58px) var(--gutter); background: var(--paper); color: var(--ink); }
+.contact-inner { width: 100%; max-width: 1320px; margin: 0 auto; }
+.contact-inner .eyebrow { margin-bottom: 22px; color: #66605b; }
+.contact-title { max-width: 1000px; margin: 0; font-size: clamp(52px, 9.5vw, 132px); font-weight: 900; line-height: .93; letter-spacing: -.085em; }
+.contact-lead { max-width: 720px; margin: clamp(24px, 4vh, 42px) 0; font-size: clamp(17px, 2vw, 24px); line-height: 1.45; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.contact-button { display: inline-flex; min-height: 54px; align-items: center; gap: 30px; padding: 0 18px; border: 1px solid var(--ink); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; transition: background-color .18s ease, color .18s ease; }
+.contact-button:hover { background: var(--ink); color: #fff; }
+.contact-button span { font-size: 18px; }
+.contact-email { border-color: var(--ink); background: transparent; color: var(--ink); }
+.contact-email:hover { background: var(--ink); color: #fff; }
+.contact-phone { display: inline-block; margin-top: 26px; font-size: 16px; font-weight: 700; text-decoration: none; }
+.site-footer { display: flex; justify-content: space-between; gap: 20px; padding: 20px var(--gutter); background: #e2dfd8; font-size: 10px; font-weight: 700; }
+.site-footer a { text-decoration: none; }
+
+/* Лайтбокс поддерживает мышь, сенсорный экран и клавиатуру. */
+.lightbox[hidden] { display: none; }
+.lightbox { position: fixed; z-index: 200; inset: 0; display: grid; grid-template-columns: minmax(52px, 1fr) minmax(0, 92vw) minmax(52px, 1fr); align-items: center; padding: 4vh 2.4vw; background: rgb(15 16 19 / 94%); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+.lightbox.is-open { opacity: 1; pointer-events: auto; }
+body.lightbox-open { overflow: hidden; }
+.lightbox-image { grid-column: 2; grid-row: 1; justify-self: center; align-self: center; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 30px 80px rgb(0 0 0 / 45%); }
+.lightbox-close { position: absolute; top: 17px; right: 20px; display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid rgb(255 255 255 / 70%); background: transparent; color: #fff; font-size: 30px; cursor: pointer; }
+.lightbox-arrow { z-index: 1; display: grid; width: 46px; height: 46px; place-items: center; border: 1px solid rgb(255 255 255 / 70%); background: transparent; color: #fff; font-size: 22px; cursor: pointer; }
+.lightbox-prev { grid-column: 1; grid-row: 1; justify-self: start; }
+.lightbox-next { grid-column: 3; grid-row: 1; justify-self: end; }
+.lightbox-arrow[hidden] { display: none; }
+
+@media (max-width: 1100px) {
+  .bk-detail-columns { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .bk-case-image { grid-column: 1 / -1; max-height: 46vh; }
+  .bk-case-image img { max-height: 44vh; }
+  .fitness-detail-layout { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+  .fitness-media-pair { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); max-width: 760px; justify-self: center; }
+  .fitness-video, .fitness-gallery .gallery-slide img { max-height: 38vh; height: 38vh; }
+  .ozon-evidence { grid-template-columns: minmax(0, 1fr) minmax(260px, .8fr); }
+}
+
+@media (max-width: 760px) {
+  :root { --gutter: 22px; }
+  .site-header { min-height: 68px; padding-right: 22px; }
+  .site-nav { gap: 22px; }
+  .site-nav a { font-size: 9px; }
+  .hero { min-height: 100svh; }
+  .hero-name { top: 82px; left: 22px; font-size: 19px; }
+  .hero-title { top: 119px; left: 22px; max-width: calc(100vw - 44px); font-size: clamp(43px, 13vw, 62px); }
+  .hero-disciplines { top: 202px; left: 22px; display: flex; width: calc(100% - 44px); flex-wrap: wrap; align-items: baseline; justify-content: flex-start; gap: 8px 14px; }
+  .discipline-ecommerce, .discipline-fmcg, .discipline-restaurant { margin: 0; font-size: clamp(12px, 3.5vw, 15px); }
+  .discipline-restaurant br { display: none; }
+  .hero-figure { top: 65%; left: 50%; width: min(82vw, 340px); height: auto; aspect-ratio: 848 / 1232; }
+  .hero-mosaic { gap: 3px; }
+  .mosaic-cta { display: none; }
+  .hero-scroll { bottom: 18px; left: 22px; }
+  .case-overview { min-height: 100svh; align-items: flex-start; padding: 98px 22px 48px; }
+  .brand-title, .bk-title { font-size: clamp(62px, 16vw, 106px); }
+  .ozon-title { font-size: clamp(96px, 22vw, 144px); }
+  .fitness-title { font-size: clamp(62px, 15vw, 102px); }
+  .overview-subtitle { margin-top: 15px; font-size: 12px; }
+  .overview-copy { margin: 24px 0; font-size: 16px; line-height: 1.42; }
+  .bk-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+  .ozon-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+  .metric-card { min-height: 86px; padding: 12px 0 9px; }
+  .metric-card strong { font-size: clamp(23px, 7vw, 34px); white-space: normal; }
+  .metric-card span { font-size: 9px; }
+  .bk-metrics .metric-card:last-child { grid-column: 1 / -1; }
+  .ozon-metrics .metric-card { min-height: 78px; }
+  .ozon-metrics .metric-card strong { font-size: clamp(18px, 5.2vw, 25px); white-space: nowrap; }
+  .fitness-overview { padding-top: 90px; }
+  .fitness-overview .overview-copy { margin-bottom: 15px; }
+  .fitness-result-groups { gap: 14px; }
+  .fitness-result-row, .fitness-result-row:nth-child(2) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+  .fitness-result-row h3 { grid-column: 1 / -1; margin: 0 0 3px; font-size: 14px; }
+  .result-metric { padding: 8px 0 6px; }
+  .result-metric strong { font-size: clamp(17px, 5vw, 24px); }
+  .result-metric span { font-size: 9px; }
+  .case-detail { min-height: 100svh; padding: 82px 22px 34px; }
+  .detail-heading { margin-bottom: 20px; }
+  .detail-title, .bk-detail-title { font-size: clamp(34px, 9vw, 50px); }
+  .detail-list h3, .crm-table-block h3 { font-size: 22.5px; }
+  .detail-columns, .bk-detail-columns, .ozon-detail-lists, .ozon-evidence, .fitness-detail-layout, .email-layout { grid-template-columns: 1fr; }
+  .bk-case-image { grid-column: auto; max-height: none; }
+  .bk-case-image img { max-height: 40vh; }
+  .task-list, .check-list { gap: 8px; }
+  .task-list li, .check-list li { font-size: 14.5px; }
+  .case-navigation { margin-top: 25px; }
+  .case-navigation strong { font-size: 11px; }
+  .case-email { min-height: 100svh; padding: 82px 22px 34px; }
+  .email-inner { min-height: 0; }
+  .email-heading { margin-bottom: 22px; }
+  .email-layout { gap: 24px; }
+  .data-table { min-width: 560px; font-size: 11px; }
+  .ozon-table { min-width: 0; font-size: 10px; }
+  .ozon-table th, .ozon-table td { padding: 7px 5px; }
+  .ozon-detail-layout { gap: 22px; }
+  .ozon-gallery .gallery-track { min-height: 32vh; }
+  .ozon-gallery .gallery-slide img { max-height: 34vh; }
+  .fitness-media-pair { grid-column: auto; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fitness-video, .fitness-gallery .gallery-slide img { height: 34vh; max-height: 34vh; }
+  .contact { min-height: 0; padding: 44px 22px; }
+  .contact-title { font-size: clamp(45px, 12vw, 74px); }
+  .contact-lead { font-size: 16px; }
+  .contact-button { min-height: 48px; gap: 14px; padding: 0 12px; font-size: 9px; }
+  .site-footer { padding: 16px 22px; font-size: 9px; }
+  .lightbox { grid-template-columns: 42px minmax(0, 1fr) 42px; padding: 50px 10px; }
+  .lightbox-image { max-width: 100%; max-height: 86vh; }
+  .lightbox-arrow { width: 38px; height: 42px; }
+}
+
+@media (max-width: 400px) {
+  .hero-disciplines { gap: 8px 12px; }
+  .discipline-ecommerce, .discipline-fmcg, .discipline-restaurant { font-size: 12px; }
+  .fitness-media-pair { grid-template-columns: 1fr; }
+  .fitness-video, .fitness-gallery .gallery-slide img { height: 42vh; max-height: 42vh; }
+}
+
+@media (max-width: 760px) and (max-height: 700px) {
+  .hero-figure { top: 64%; width: min(62vw, 260px); }
+}
+
+@media (hover: none) {
+  .mosaic-link:hover { border-color: rgb(255 255 255 / 55%); outline: 0; transform: none; }
+  .mosaic-link:hover .mosaic-cta { opacity: 0; transform: translateY(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .mosaic-link:hover, .mosaic-link:focus-visible { transform: scale(1.02); }
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+/* ═══════════════════════════════════════════════════════════════
+   Выезжающие CRM-панели, кнопки-язычки, веер логотипов.
+   Слои панели едут с разной задержкой: фон медленнее (1,2 с),
+   заголовок с отставанием, содержимое последним. Кривая expo-out.
+   ═══════════════════════════════════════════════════════════════ */
+
+html.anim-off .panel-layer,
+html.anim-off .panel-backdrop,
+html.anim-off .panel-frame,
+html.anim-off .hero-sheets { display: none; }
+html.anim-off .hero-cards { opacity: 1; }
+html.anim-off .hero-cards .fan-card { opacity: 1; transform: scale(1) rotate(var(--rot, 0deg)); }
+html.anim-off .hero-figure::after { animation: none; opacity: .95; }
+
+body.panel-open { overflow: hidden; }
+
+/* ── Кнопки-язычки справа ────────────────────────────────────── */
+
+.panel-tab {
+  position: absolute; z-index: 12; right: 0; top: 50%; transform: translateY(-50%);
+  writing-mode: vertical-rl; text-orientation: mixed;
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 24px 10px;
+  border: 0; border-radius: 12px 0 0 12px;
+  background: rgb(23 25 30 / 85%); color: #fff;
+  font-size: 11px; font-weight: 800; letter-spacing: .12em;
+  text-transform: uppercase; cursor: pointer;
+  box-shadow: -8px 10px 26px rgb(0 0 0 / 22%);
+}
+.panel-tab:hover, .panel-tab:focus-visible { background: rgb(23 25 30 / 100%); }
+.panel-tab-arrow { font-size: 13px; }
+
+/* ── Вертикальная кнопка возврата внутри панели ──────────────── */
+.panel-back {
+  position: absolute; z-index: 6; left: 0; top: 50%; transform: translateY(-50%);
+  writing-mode: vertical-rl; text-orientation: mixed;
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 24px 10px;
+  border: 0; border-radius: 0 12px 12px 0;
+  background: rgb(255 255 255 / 14%); color: #fff;
+  font-size: 11px; font-weight: 800; letter-spacing: .12em;
+  text-transform: uppercase; cursor: pointer;
+}
+.panel-back:hover, .panel-back:focus-visible { background: rgb(255 255 255 / 26%); }
+.panel-back span { font-size: 13px; }
+
+.ozon-case-gallery { max-width: 560px; margin: clamp(10px, 2vh, 22px) auto 0; }
+
+@keyframes panel-pulse {
+  0%, 100% { transform: translateY(-50%) scale(1); }
+  50% { transform: translateY(-50%) scale(1.08); }
+}
+.panel-tab.is-pulsing { animation: panel-pulse 1.7s ease-in-out infinite; }
+html.anim-off .panel-tab.is-pulsing { animation: none; }
+
+/* ── Панель ──────────────────────────────────────────────────── */
+
+.slide-panel { position: fixed; z-index: 80; inset: 0; visibility: hidden; }
+.slide-panel[hidden] { display: none; }
+.slide-panel:not([hidden]) { visibility: visible; }
+
+.panel-backdrop {
+  position: absolute; inset: 0;
+  background: rgb(13 14 17 / 46%);
+  opacity: 0;
+  transition: opacity .55s ease;
+}
+.slide-panel.is-open .panel-backdrop { opacity: 1; }
+
+.panel-frame {
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: 100%;
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: clamp(54px, 8vh, 92px) clamp(26px, 4.5vw, 72px) clamp(46px, 7vh, 72px);
+  color: #fff;
+  transform: translateX(102%);
+  transition: transform 1.2s cubic-bezier(.16, 1, .3, 1), visibility 0s linear 1.3s;
+}
+.slide-panel.is-open .panel-frame { transform: translateX(0); transition: transform 1.2s cubic-bezier(.16, 1, .3, 1); }
+
+#panel-bk .panel-frame { background: #211b19; background-image: radial-gradient(ellipse at 82% 12%, rgb(200 66 40 / 22%), transparent 30%), radial-gradient(ellipse at 15% 88%, rgb(178 110 44 / 14%), transparent 34%); }
+#panel-ozon .panel-frame { background: var(--ozon-teal); color: var(--ozon-deep); } /* FIX 2026-12-08: убрана белая подсветка, фон ровный как на первом экране Ozon */
+#panel-fitness .panel-frame { background: var(--fitness-purple); background-image: radial-gradient(ellipse at 78% 14%, rgb(255 255 255 / 18%), transparent 34%); color: var(--fitness-ink); }
+
+.panel-layer { position: relative; }
+.panel-layer-bg {
+  position: absolute; z-index: 0;
+  inset: calc(-1 * clamp(54px, 8vh, 92px)) calc(-1 * clamp(26px, 4.5vw, 72px)) 0;
+  transform: translateX(56px);
+  transition: transform 1.2s cubic-bezier(.16, 1, .3, 1);
+  pointer-events: none;
+}
+.slide-panel.is-open .panel-layer-bg { transform: translateX(0); }
+
+.panel-layer-head {
+  z-index: 1;
+  transform: translateX(78px);
+  transition: transform 1.05s cubic-bezier(.16, 1, .3, 1) .14s;
+}
+.slide-panel.is-open .panel-layer-head { transform: translateX(0); }
+
+.panel-layer-body {
+  z-index: 1;
+  transform: translateX(96px);
+  transition: transform .95s cubic-bezier(.16, 1, .3, 1) .26s;
+}
+.slide-panel.is-open .panel-layer-body { transform: translateX(0); }
+
+.panel-title { margin: 0; font-size: clamp(30px, 4vw, 54px); font-weight: 900; line-height: 1; letter-spacing: -.05em; }
+.panel-subtitle { margin: 10px 0 0; font-size: 13px; font-weight: 700; letter-spacing: .05em; }
+.panel-metrics { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 18px 0 4px; font-size: 14px; font-weight: 700; }
+
+.panel-close {
+  position: absolute; z-index: 3; top: 18px; right: 18px;
+  width: 44px; height: 44px; padding: 0;
+  border: 1px solid rgb(255 255 255 / 35%); border-radius: 50%;
+  background: rgb(23 25 30 / 55%); color: #fff;
+  font-size: 18px; line-height: 1; cursor: pointer;
+}
+.panel-close:hover, .panel-close:focus-visible { background: rgb(23 25 30 / 85%); }
+#panel-ozon .panel-close, #panel-fitness .panel-close { border-color: rgb(0 0 0 / 30%); color: inherit; background: rgb(255 255 255 / 35%); }
+
+.crm-table-block.panel-table-block { margin-top: 30px; }
+.slide-panel .gallery { margin-top: 26px; }
+
+/* ── Веер на главной: чистая фигура → ребро → листы → коллаж карточек ── */
+
+.hero { perspective: 1500px; }
+
+.hero-figure {
+  transition: transform .95s cubic-bezier(.55, 0, .25, 1), opacity .9s ease;
+}
+
+/* Шаг 1: фигура-карточка поворачивается ребром по вертикальной оси */
+.hero-figure.is-edge {
+  transform: translate(-50%, -50%) rotateY(76deg) scale(.94);
+  transition: transform .85s cubic-bezier(.55, 0, .25, 1);
+}
+
+/* Шаг 2: карточка возвращается лицом и растворяется — листы и коллаж раскрываются */
+.hero-figure.is-fanned {
+  transform: translate(-50%, -50%);
+  transition: transform .9s cubic-bezier(.16, 1, .3, 1);
+}
+.hero-figure.is-fanned .hero-mosaic,
+.hero-figure.is-fanned .hero-face {
+  opacity: 0;
+}
+.hero-mosaic, .hero-face, .hero-photo-fallback { transition: opacity .85s ease; }
+
+/* Тонкие листы силуэта: срезы фотографии, замаскированные контуром фигуры */
+.hero-sheets { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.hero-sheet {
+  --i: 0;
+  position: absolute; inset: -1%;
+  background: url('../assets/hero_photo_evgenia.jpg') calc(var(--i) / 8 * 100%) 0 / 900% 100% no-repeat;
+  clip-path: inset(-2% calc((8 - var(--i)) * 100% / 9) -2% calc(var(--i) * 100% / 9));
+  -webkit-mask-image: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20848%201232%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M322%2C30%20L304%2C36%20L292%2C42%20L282%2C48%20L272%2C54%20L264%2C60%20L258%2C66%20L252%2C72%20L246%2C78%20L242%2C84%20L236%2C90%20L234%2C96%20L230%2C102%20L228%2C108%20L224%2C114%20L222%2C120%20L220%2C126%20L218%2C132%20L216%2C138%20L214%2C144%20L212%2C150%20L208%2C156%20L206%2C162%20L206%2C168%20L202%2C174%20L200%2C180%20L198%2C186%20L198%2C192%20L196%2C198%20L194%2C204%20L192%2C210%20L190%2C216%20L190%2C222%20L188%2C228%20L188%2C234%20L188%2C240%20L188%2C246%20L188%2C252%20L190%2C258%20L192%2C264%20L194%2C270%20L196%2C276%20L196%2C282%20L196%2C288%20L194%2C294%20L192%2C300%20L190%2C306%20L186%2C312%20L182%2C318%20L176%2C324%20L170%2C330%20L166%2C336%20L160%2C342%20L156%2C348%20L154%2C354%20L154%2C360%20L152%2C366%20L152%2C372%20L152%2C378%20L152%2C384%20L152%2C390%20L154%2C396%20L158%2C402%20L160%2C408%20L162%2C414%20L162%2C420%20L162%2C426%20L164%2C432%20L162%2C438%20L166%2C444%20L172%2C450%20L166%2C456%20L160%2C462%20L158%2C468%20L158%2C474%20L162%2C480%20L168%2C486%20L170%2C492%20L170%2C498%20L168%2C504%20L158%2C510%20L150%2C516%20L142%2C522%20L136%2C528%20L130%2C534%20L124%2C540%20L120%2C546%20L114%2C552%20L110%2C558%20L106%2C564%20L102%2C570%20L98%2C576%20L96%2C582%20L96%2C588%20L96%2C594%20L94%2C600%20L94%2C606%20L96%2C612%20L96%2C618%20L96%2C624%20L96%2C630%20L96%2C636%20L96%2C642%20L98%2C648%20L100%2C654%20L100%2C660%20L100%2C666%20L100%2C672%20L100%2C678%20L100%2C684%20L100%2C690%20L102%2C696%20L102%2C702%20L100%2C708%20L100%2C714%20L100%2C720%20L100%2C726%20L100%2C732%20L100%2C738%20L100%2C744%20L100%2C750%20L100%2C756%20L100%2C762%20L100%2C768%20L100%2C774%20L100%2C780%20L100%2C786%20L102%2C792%20L102%2C798%20L102%2C804%20L102%2C810%20L102%2C816%20L102%2C822%20L104%2C828%20L104%2C834%20L106%2C840%20L106%2C846%20L106%2C852%20L98%2C858%20L96%2C864%20L98%2C870%20L106%2C876%20L106%2C882%20L106%2C888%20L108%2C894%20L106%2C900%20L102%2C906%20L98%2C912%20L96%2C918%20L96%2C924%20L98%2C930%20L102%2C936%20L104%2C942%20L104%2C948%20L108%2C954%20L112%2C960%20L114%2C966%20L116%2C972%20L118%2C978%20L124%2C984%20L128%2C990%20L128%2C996%20L130%2C1002%20L136%2C1008%20L146%2C1014%20L148%2C1020%20L150%2C1026%20L152%2C1032%20L156%2C1038%20L158%2C1044%20L162%2C1050%20L166%2C1056%20L172%2C1062%20L180%2C1068%20L184%2C1074%20L186%2C1080%20L188%2C1086%20L186%2C1092%20L184%2C1098%20L182%2C1104%20L180%2C1110%20L176%2C1116%20L174%2C1122%20L172%2C1128%20L170%2C1134%20L166%2C1140%20L162%2C1146%20L156%2C1152%20L150%2C1158%20L146%2C1164%20L142%2C1170%20L140%2C1176%20L138%2C1182%20L156%2C1188%20L156%2C1194%20L154%2C1200%20L152%2C1206%20L152%2C1212%20L150%2C1218%20L148%2C1224%20L146%2C1230%20L756%2C1230%20L754%2C1224%20L754%2C1218%20L752%2C1212%20L752%2C1206%20L752%2C1200%20L752%2C1194%20L750%2C1188%20L750%2C1182%20L750%2C1176%20L750%2C1170%20L750%2C1164%20L748%2C1158%20L748%2C1152%20L746%2C1146%20L746%2C1140%20L744%2C1134%20L744%2C1128%20L742%2C1122%20L742%2C1116%20L742%2C1110%20L740%2C1104%20L740%2C1098%20L738%2C1092%20L738%2C1086%20L736%2C1080%20L734%2C1074%20L734%2C1068%20L732%2C1062%20L732%2C1056%20L730%2C1050%20L730%2C1044%20L728%2C1038%20L728%2C1032%20L726%2C1026%20L724%2C1020%20L722%2C1014%20L722%2C1008%20L720%2C1002%20L720%2C996%20L722%2C990%20L728%2C984%20L732%2C978%20L738%2C972%20L740%2C966%20L742%2C960%20L744%2C954%20L744%2C948%20L746%2C942%20L746%2C936%20L746%2C930%20L748%2C924%20L748%2C918%20L748%2C912%20L748%2C906%20L748%2C900%20L750%2C894%20L750%2C888%20L752%2C882%20L752%2C876%20L752%2C870%20L752%2C864%20L752%2C858%20L754%2C852%20L754%2C846%20L754%2C840%20L754%2C834%20L756%2C828%20L758%2C822%20L758%2C816%20L760%2C810%20L760%2C804%20L760%2C798%20L762%2C792%20L762%2C786%20L762%2C780%20L764%2C774%20L764%2C768%20L764%2C762%20L762%2C756%20L762%2C750%20L760%2C744%20L758%2C738%20L756%2C732%20L754%2C726%20L752%2C720%20L752%2C714%20L750%2C708%20L748%2C702%20L746%2C696%20L744%2C690%20L742%2C684%20L740%2C678%20L736%2C672%20L734%2C666%20L732%2C660%20L732%2C654%20L730%2C648%20L730%2C642%20L728%2C636%20L728%2C630%20L726%2C624%20L726%2C618%20L724%2C612%20L724%2C606%20L722%2C600%20L722%2C594%20L720%2C588%20L720%2C582%20L720%2C576%20L718%2C570%20L718%2C564%20L716%2C558%20L716%2C552%20L714%2C546%20L714%2C540%20L714%2C534%20L712%2C528%20L712%2C522%20L712%2C516%20L710%2C510%20L708%2C504%20L704%2C498%20L704%2C492%20L702%2C486%20L700%2C480%20L696%2C474%20L692%2C468%20L686%2C462%20L678%2C456%20L666%2C450%20L654%2C444%20L640%2C438%20L616%2C432%20L604%2C426%20L602%2C420%20L604%2C414%20L606%2C408%20L606%2C402%20L602%2C396%20L590%2C390%20L578%2C384%20L566%2C378%20L562%2C372%20L564%2C366%20L566%2C360%20L568%2C354%20L570%2C348%20L570%2C342%20L570%2C336%20L568%2C330%20L562%2C324%20L562%2C318%20L564%2C312%20L566%2C306%20L568%2C300%20L568%2C294%20L566%2C288%20L566%2C282%20L562%2C276%20L558%2C270%20L554%2C264%20L548%2C258%20L542%2C252%20L536%2C246%20L532%2C240%20L526%2C234%20L522%2C228%20L520%2C222%20L516%2C216%20L516%2C210%20L514%2C204%20L514%2C198%20L512%2C192%20L510%2C186%20L510%2C180%20L508%2C174%20L508%2C168%20L506%2C162%20L504%2C156%20L502%2C150%20L500%2C144%20L498%2C138%20L494%2C132%20L492%2C126%20L490%2C120%20L486%2C114%20L484%2C108%20L480%2C102%20L476%2C96%20L472%2C90%20L470%2C84%20L464%2C78%20L460%2C72%20L454%2C66%20L448%2C60%20L440%2C54%20L434%2C48%20L424%2C42%20L412%2C36%20L366%2C30%20Z%22%2F%3E%3C%2Fsvg%3E');
+  mask-image: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20848%201232%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M322%2C30%20L304%2C36%20L292%2C42%20L282%2C48%20L272%2C54%20L264%2C60%20L258%2C66%20L252%2C72%20L246%2C78%20L242%2C84%20L236%2C90%20L234%2C96%20L230%2C102%20L228%2C108%20L224%2C114%20L222%2C120%20L220%2C126%20L218%2C132%20L216%2C138%20L214%2C144%20L212%2C150%20L208%2C156%20L206%2C162%20L206%2C168%20L202%2C174%20L200%2C180%20L198%2C186%20L198%2C192%20L196%2C198%20L194%2C204%20L192%2C210%20L190%2C216%20L190%2C222%20L188%2C228%20L188%2C234%20L188%2C240%20L188%2C246%20L188%2C252%20L190%2C258%20L192%2C264%20L194%2C270%20L196%2C276%20L196%2C282%20L196%2C288%20L194%2C294%20L192%2C300%20L190%2C306%20L186%2C312%20L182%2C318%20L176%2C324%20L170%2C330%20L166%2C336%20L160%2C342%20L156%2C348%20L154%2C354%20L154%2C360%20L152%2C366%20L152%2C372%20L152%2C378%20L152%2C384%20L152%2C390%20L154%2C396%20L158%2C402%20L160%2C408%20L162%2C414%20L162%2C420%20L162%2C426%20L164%2C432%20L162%2C438%20L166%2C444%20L172%2C450%20L166%2C456%20L160%2C462%20L158%2C468%20L158%2C474%20L162%2C480%20L168%2C486%20L170%2C492%20L170%2C498%20L168%2C504%20L158%2C510%20L150%2C516%20L142%2C522%20L136%2C528%20L130%2C534%20L124%2C540%20L120%2C546%20L114%2C552%20L110%2C558%20L106%2C564%20L102%2C570%20L98%2C576%20L96%2C582%20L96%2C588%20L96%2C594%20L94%2C600%20L94%2C606%20L96%2C612%20L96%2C618%20L96%2C624%20L96%2C630%20L96%2C636%20L96%2C642%20L98%2C648%20L100%2C654%20L100%2C660%20L100%2C666%20L100%2C672%20L100%2C678%20L100%2C684%20L100%2C690%20L102%2C696%20L102%2C702%20L100%2C708%20L100%2C714%20L100%2C720%20L100%2C726%20L100%2C732%20L100%2C738%20L100%2C744%20L100%2C750%20L100%2C756%20L100%2C762%20L100%2C768%20L100%2C774%20L100%2C780%20L100%2C786%20L102%2C792%20L102%2C798%20L102%2C804%20L102%2C810%20L102%2C816%20L102%2C822%20L104%2C828%20L104%2C834%20L106%2C840%20L106%2C846%20L106%2C852%20L98%2C858%20L96%2C864%20L98%2C870%20L106%2C876%20L106%2C882%20L106%2C888%20L108%2C894%20L106%2C900%20L102%2C906%20L98%2C912%20L96%2C918%20L96%2C924%20L98%2C930%20L102%2C936%20L104%2C942%20L104%2C948%20L108%2C954%20L112%2C960%20L114%2C966%20L116%2C972%20L118%2C978%20L124%2C984%20L128%2C990%20L128%2C996%20L130%2C1002%20L136%2C1008%20L146%2C1014%20L148%2C1020%20L150%2C1026%20L152%2C1032%20L156%2C1038%20L158%2C1044%20L162%2C1050%20L166%2C1056%20L172%2C1062%20L180%2C1068%20L184%2C1074%20L186%2C1080%20L188%2C1086%20L186%2C1092%20L184%2C1098%20L182%2C1104%20L180%2C1110%20L176%2C1116%20L174%2C1122%20L172%2C1128%20L170%2C1134%20L166%2C1140%20L162%2C1146%20L156%2C1152%20L150%2C1158%20L146%2C1164%20L142%2C1170%20L140%2C1176%20L138%2C1182%20L156%2C1188%20L156%2C1194%20L154%2C1200%20L152%2C1206%20L152%2C1212%20L150%2C1218%20L148%2C1224%20L146%2C1230%20L756%2C1230%20L754%2C1224%20L754%2C1218%20L752%2C1212%20L752%2C1206%20L752%2C1200%20L752%2C1194%20L750%2C1188%20L750%2C1182%20L750%2C1176%20L750%2C1170%20L750%2C1164%20L748%2C1158%20L748%2C1152%20L746%2C1146%20L746%2C1140%20L744%2C1134%20L744%2C1128%20L742%2C1122%20L742%2C1116%20L742%2C1110%20L740%2C1104%20L740%2C1098%20L738%2C1092%20L738%2C1086%20L736%2C1080%20L734%2C1074%20L734%2C1068%20L732%2C1062%20L732%2C1056%20L730%2C1050%20L730%2C1044%20L728%2C1038%20L728%2C1032%20L726%2C1026%20L724%2C1020%20L722%2C1014%20L722%2C1008%20L720%2C1002%20L720%2C996%20L722%2C990%20L728%2C984%20L732%2C978%20L738%2C972%20L740%2C966%20L742%2C960%20L744%2C954%20L744%2C948%20L746%2C942%20L746%2C936%20L746%2C930%20L748%2C924%20L748%2C918%20L748%2C912%20L748%2C906%20L748%2C900%20L750%2C894%20L750%2C888%20L752%2C882%20L752%2C876%20L752%2C870%20L752%2C864%20L752%2C858%20L754%2C852%20L754%2C846%20L754%2C840%20L754%2C834%20L756%2C828%20L758%2C822%20L758%2C816%20L760%2C810%20L760%2C804%20L760%2C798%20L762%2C792%20L762%2C786%20L762%2C780%20L764%2C774%20L764%2C768%20L764%2C762%20L762%2C756%20L762%2C750%20L760%2C744%20L758%2C738%20L756%2C732%20L754%2C726%20L752%2C720%20L752%2C714%20L750%2C708%20L748%2C702%20L746%2C696%20L744%2C690%20L742%2C684%20L740%2C678%20L736%2C672%20L734%2C666%20L732%2C660%20L732%2C654%20L730%2C648%20L730%2C642%20L728%2C636%20L728%2C630%20L726%2C624%20L726%2C618%20L724%2C612%20L724%2C606%20L722%2C600%20L722%2C594%20L720%2C588%20L720%2C582%20L720%2C576%20L718%2C570%20L718%2C564%20L716%2C558%20L716%2C552%20L714%2C546%20L714%2C540%20L714%2C534%20L712%2C528%20L712%2C522%20L712%2C516%20L710%2C510%20L708%2C504%20L704%2C498%20L704%2C492%20L702%2C486%20L700%2C480%20L696%2C474%20L692%2C468%20L686%2C462%20L678%2C456%20L666%2C450%20L654%2C444%20L640%2C438%20L616%2C432%20L604%2C426%20L602%2C420%20L604%2C414%20L606%2C408%20L606%2C402%20L602%2C396%20L590%2C390%20L578%2C384%20L566%2C378%20L562%2C372%20L564%2C366%20L566%2C360%20L568%2C354%20L570%2C348%20L570%2C342%20L570%2C336%20L568%2C330%20L562%2C324%20L562%2C318%20L564%2C312%20L566%2C306%20L568%2C300%20L568%2C294%20L566%2C288%20L566%2C282%20L562%2C276%20L558%2C270%20L554%2C264%20L548%2C258%20L542%2C252%20L536%2C246%20L532%2C240%20L526%2C234%20L522%2C228%20L520%2C222%20L516%2C216%20L516%2C210%20L514%2C204%20L514%2C198%20L512%2C192%20L510%2C186%20L510%2C180%20L508%2C174%20L508%2C168%20L506%2C162%20L504%2C156%20L502%2C150%20L500%2C144%20L498%2C138%20L494%2C132%20L492%2C126%20L490%2C120%20L486%2C114%20L484%2C108%20L480%2C102%20L476%2C96%20L472%2C90%20L470%2C84%20L464%2C78%20L460%2C72%20L454%2C66%20L448%2C60%20L440%2C54%20L434%2C48%20L424%2C42%20L412%2C36%20L366%2C30%20Z%22%2F%3E%3C%2Fsvg%3E');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  box-shadow: 0 22px 44px rgb(0 0 0 / 16%);
+  opacity: 0;
+  transform: none;
+  transition: transform 1.05s cubic-bezier(.16, 1, .3, 1), opacity .8s ease;
+  transition-delay: calc(var(--i) * 42ms);
+  pointer-events: none;
+}
+.hero-figure.is-fanned .hero-sheet {
+  opacity: .22;
+  transform: translateX(calc((var(--i) - 4) * 8.5%)) rotateY(calc((var(--i) - 4) * 7deg));
+}
+
+/* Коллаж накладывающихся карточек с логотипами */
+.hero-cards { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+.fan-card {
+  position: absolute;
+  display: grid; place-items: center;
+  width: 46%;
+  padding: 8% 6%;
+  background: linear-gradient(150deg, #f7f3ec, #e9e2d5);
+  border-radius: 20px;
+  box-shadow: 0 26px 54px rgb(0 0 0 / 26%), 0 6px 14px rgb(0 0 0 / 12%);
+  opacity: 0;
+  transform: scale(.7) rotate(var(--rot, 0deg));
+  transition: transform .95s cubic-bezier(.16, 1, .3, 1), opacity .65s ease, box-shadow .7s ease;
+  pointer-events: auto;
+}
+.fan-card img { width: 100%; height: auto; object-fit: contain; }
+.fan-card-ozon { top: 20%; left: 0; --rot: -9deg; z-index: 3; transition-delay: .3s; }
+.fan-card-fitness { top: 16%; right: 0; --rot: 7deg; z-index: 4; transition-delay: .44s; }
+.fan-card-burger { bottom: 7%; left: 21%; --rot: -2deg; z-index: 5; transition-delay: .58s; }
+.hero-figure.is-fanned .fan-card {
+  opacity: 1;
+  transform: scale(1) rotate(var(--rot, 0deg));
+}
+.hero-figure.is-fanned .fan-card:hover,
+.hero-figure.is-fanned .fan-card:focus-visible {
+  transform: scale(1.06) rotate(0deg);
+  box-shadow: 0 34px 64px rgb(0 0 0 / 30%), 0 8px 18px rgb(0 0 0 / 14%);
+  z-index: 7;
+}
+
+/* Рука-подсказка поверх фигуры: появляется сразу, исчезает при раскрытии веера */
+.hero-figure::after {
+  content: "";
+  position: absolute; z-index: 9; top: 12%; left: 58%;
+  width: 46px; height: 52px;
+  background: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 36"%3E%3Cpath fill="%23ffffff" stroke="%2317191e" stroke-width="1.6" stroke-linejoin="round" d="M11 33c-3-1.6-5.2-4.6-6.8-7.6-1-1.9-2.4-3.9-2-5.2.5-1.5 2.3-1.6 3.4-.8 1 .8 1.7 2 2.6 3 .3.3.7 0 .6-.4C8.4 19 8 15 8.6 11.8c.2-1.2 1.9-1.5 2.5-.5.8 1.4 1.2 3.5 1.5 5.2.1.6.9.5.9-.1-.1-3.6.1-7.4.9-10.9.3-1.2 2-1.3 2.4-.1.7 2.9 1 6.2 1.1 9.3.9-1.1 1.9-2.3 3-3.1 1-.7 2.3.2 2.1 1.4-.4 1.9-1.3 3.8-1.8 5.7 1-.8 2.2-1.5 3.4-1.8 1.1-.3 2 .8 1.6 1.8-1.1 2.9-2.6 5.7-4.2 8.2-1.8 2.9-4.6 5.5-8.3 5.9-1.2.1-2.5 0-3.6-.6z"/%3E%3C/svg%3E') center / contain no-repeat;
+  opacity: 0;
+  animation: hand-bob 2.4s ease-in-out .3s 3, hand-fade-in .6s ease .3s forwards;
+  pointer-events: none;
+}
+@keyframes hand-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px) rotate(-4deg); }
+}
+@keyframes hand-fade-in { from { opacity: 0; } to { opacity: .95; } }
+.hero-figure.hand-hidden::after { animation: none; opacity: 0; transition: opacity .5s ease; }
+.hero-figure.is-fanned::after { opacity: 0; animation: none; }
+
+/* ── Мобильные правила панелей и веера ───────────────────────── */
+
+@media (max-width: 700px) {
+  .panel-tab { padding: 11px 12px 11px 16px; font-size: 10px; letter-spacing: .06em; }
+  .panel-frame { width: 100vw; padding: 64px 20px 40px; }
+  .panel-layer-bg { inset: -64px -20px 0; }
+  .panel-close { top: 12px; right: 12px; }
+  
+  
+  
+  .hero-figure::after { width: 36px; height: 42px; }
+  .fan-card { width: 58%; padding: 9% 7%; border-radius: 16px; }
+  .fan-card-ozon { top: 18%; left: 0; }
+  .fan-card-fitness { top: 14%; right: 0; }
+  .fan-card-burger { bottom: 2%; left: 17%; }
+}
+
+.section.detail-list { position: relative; }
+
+/* ═══════════ FIXPACK сборка 2026-12-04 23:00 ═══════════ */
+
+/* ── 1. Раскладки: две колонки на десктопе ─────────────────── */
+@media (min-width: 761px) {
+  .ozon-detail-layout { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: start; }
+  .ozon-case-gallery { max-width: none; margin: 0; }
+  .panel-layer-body { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: start; gap: clamp(24px, 3vw, 48px); }
+  .email-layout { grid-column: 1 / -1; }
+}
+
+/* ── 2. Картинки крупнее, в натуральной пропорции ──────────── */
+.gallery-slide img { width: auto; max-width: 100%; max-height: 56vh; margin-inline: auto; }
+.email-gallery .gallery-slide img { width: auto; max-height: 54vh; }
+.ozon-gallery .gallery-slide img { width: auto; max-height: 58vh; }
+.ozon-case-gallery .gallery-slide img { max-height: 58vh; }
+.fitness-gallery .gallery-slide img { width: auto; max-height: 58vh; }
+.fitness-crm-gallery .gallery-slide img { width: auto; max-height: 56vh; }
+.gallery-track { place-items: center; }
+.email-gallery .gallery-track { min-height: 46vh; }
+.ozon-gallery .gallery-track { min-height: 48vh; }
+.fitness-gallery .gallery-track { min-height: 56vh; }
+.fitness-crm-gallery .gallery-track { min-height: 46vh; }
+
+/* ── 3. Видео Fitness: вертикально, без полей ──────────────── */
+.fitness-video { width: auto; max-width: 100%; height: auto; max-height: 60vh; margin-inline: auto; object-fit: contain; }
+.fitness-media-pair { align-items: center; }
+@media (max-width: 760px) {
+  .fitness-video, .fitness-gallery .gallery-slide img { height: auto; max-height: 52vh; }
+}
+@media (max-width: 400px) {
+  .fitness-video, .fitness-gallery .gallery-slide img { height: auto; max-height: 50vh; }
+}
+
+/* ── 4. Лайтбокс: всё целиком в экране, кнопки видны всегда ── */
+.lightbox { grid-template-rows: minmax(0, 1fr); }
+.lightbox-image { max-height: 86vh; }
+.lightbox-video { grid-column: 2; grid-row: 1; justify-self: center; align-self: center; width: auto; max-width: 100%; max-height: 86vh; object-fit: contain; }
+.lightbox-close { border: 0; border-radius: 50%; background: rgb(15 16 19 / 78%); box-shadow: 0 6px 18px rgb(0 0 0 / 40%); }
+.lightbox-arrow { position: absolute; z-index: 5; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border: 0; border-radius: 50%; background: rgb(15 16 19 / 78%); color: #fff; font-size: 24px; box-shadow: 0 6px 18px rgb(0 0 0 / 40%); }
+.lightbox-arrow:hover { background: rgb(15 16 19 / 94%); }
+.lightbox-prev { left: 2.6vw; }
+.lightbox-next { right: 2.6vw; }
+
+/* ── 5. Кнопки каруселей: тёмные круги поверх изображения ──── */
+.gallery { position: relative; }
+.gallery-controls { position: absolute; z-index: 4; top: 50%; left: 0; right: 0; transform: translateY(-50%); margin: 0; padding: 0 10px; justify-content: space-between; pointer-events: none; }
+.gallery-controls button, .gallery-controls span { pointer-events: auto; }
+.gallery-controls button { width: 46px; height: 46px; border: 0; border-radius: 50%; background: rgb(20 22 26 / 78%); color: #fff; font-size: 20px; box-shadow: 0 6px 18px rgb(0 0 0 / 35%); }
+.gallery-controls button:hover { background: rgb(20 22 26 / 95%); color: #fff; }
+.gallery-controls span { color: #fff; background: rgb(20 22 26 / 78%); border-radius: 999px; padding: 6px 12px; min-width: 0; }
+
+/* BK: на детальном экране «Burger King · лояльность» стрелки и счётчик стоят под слайдом, а не поверх картинки */
+.bk-detail .gallery-controls { position: absolute; top: auto; bottom: 12px; left: 0; right: 0; transform: none; margin: 0; padding: 0 12px; justify-content: space-between; }
+
+/* ── 6. Язычки: белые, снизу вверх, стрелка вправо ─────────── */
+.panel-tab {
+  writing-mode: horizontal-tb; text-orientation: mixed;
+  right: 14px; top: 50%; transform: translateY(-50%);
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  padding: 18px 10px; border: 0; border-radius: 12px;
+  background: #fff; color: #17191e;
+  font-size: 13px; letter-spacing: .12em;
+  box-shadow: 0 10px 26px rgb(0 0 0 / 28%);
+}
+.panel-tab:hover, .panel-tab:focus-visible { background: #fff; transform: translateY(-50%) scale(1.04); }
+.panel-tab-label { writing-mode: vertical-rl; transform: rotate(180deg); }
+.panel-tab-arrow { display: grid; place-items: center; writing-mode: horizontal-tb; line-height: 1; }
+.panel-tab-arrow svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── 7. Кнопка возврата: белая, снизу вверх, стрелка влево ─── */
+.panel-back {
+  writing-mode: horizontal-tb;
+  left: 14px; top: 50%; transform: translateY(-50%);
+  display: inline-flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 18px 10px; border: 0; border-radius: 12px;
+  background: #fff; color: #17191e;
+  font-size: 13px; letter-spacing: .12em;
+  box-shadow: 0 10px 26px rgb(0 0 0 / 28%);
+}
+.panel-back:hover, .panel-back:focus-visible { background: #fff; transform: translateY(-50%) scale(1.04); }
+.panel-back-label { writing-mode: vertical-rl; transform: rotate(180deg); }
+.panel-back-arrow { writing-mode: horizontal-tb; font-size: 15px; }
+
+/* ── 8. Пульс: расходящееся кольцо, кнопка не дёргается ────── */
+@keyframes panel-pulse {
+  0%, 100% { box-shadow: 0 10px 26px rgb(0 0 0 / 28%), 0 0 0 0 rgb(255 255 255 / 65%); }
+  60% { box-shadow: 0 10px 26px rgb(0 0 0 / 28%), 0 0 0 16px rgb(255 255 255 / 0%); }
+}
+
+/* ── 9. Общий блок Fitness: шоколад с кремовым текстом ─────── */
+.fitness-overview { background: #4a2b18; color: #f4e5cf; }
+.fitness-overview .brand-title, .fitness-overview .overview-subtitle, .fitness-overview .overview-copy, .fitness-overview strong { color: #f4e5cf; }
+.fitness-overview .period-label { color: rgb(244 229 207 / 80%); }
+
+/* ── 10. Мобильная адаптация пакета ────────────────────────── */
+@media (max-width: 760px) {
+  .ozon-detail-layout, .panel-layer-body { grid-template-columns: 1fr; }
+  .gallery-slide img { max-height: 48vh; }
+}
+@media (max-width: 700px) {
+  .panel-tab, .panel-back { padding: 12px 9px; font-size: 11px; letter-spacing: .07em; gap: 7px; }
+  .panel-tab-arrow svg { width: 14px; height: 14px; }
+  .panel-back-arrow { font-size: 13px; }
+  .lightbox-arrow { width: 42px; height: 42px; font-size: 20px; }
+  .gallery-controls button { width: 38px; height: 38px; font-size: 17px; }
+}
+/* ═══════════ конец FIXPACK ═══════════ */
+
+/* ═══════════════════════════════════════════════════════════════
+   BK-PANEL-ANIM v1 · начало
+   Выезжающий экран Burger King (#panel-bk): слои выезжают справа с разной
+   скоростью и небольшим отставанием — принцип «переслистывания» из референса.
+   Заголовок и таблица летят дальше всех, картинки следом, кнопки листания
+   «ложатся» последними.
+   Затронут только #panel-bk. Анимируются только transform и opacity.
+   Тексты, картинки и вёрстка не менялись.
+   ОТКАТ: удалить этот блок целиком (от этой строки до «BK-PANEL-ANIM v1 · конец»).
+   ═══════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: no-preference) {
+
+  @keyframes bk-fly  { from { transform: translate3d(var(--bk-x, 30vw), 0, 0); } to { transform: translate3d(0, 0, 0); } }
+  @keyframes bk-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes bk-pop  { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: scale(1); } }
+  @keyframes bk-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  html:not(.anim-off) #panel-bk { --bk-ease: cubic-bezier(.22, 1, .36, 1); }
+
+  /* Слои летят из-за правого края: прячем горизонтальное переполнение,
+     чтобы во время анимации не мелькала полоса прокрутки. */
+  html:not(.anim-off) #panel-bk .panel-frame { overflow-x: hidden; }
+
+  /* При открытии общий сдвиг слоёв-обёрток заменён поэлементным (см. ниже).
+     При закрытии (класс is-open снят) работают прежние правила — закрытие не менялось. */
+  html:not(.anim-off) #panel-bk.is-open .panel-layer-head,
+  html:not(.anim-off) #panel-bk.is-open .panel-layer-body { transform: none; transition: none; }
+
+  /* ── Шапка: чем крупнее элемент, тем дальше он летит ── */
+  html:not(.anim-off) #panel-bk.is-open .panel-layer-head .panel-title {
+    --bk-x: 42vw;
+    animation: bk-fly 1.35s var(--bk-ease) 0s backwards, bk-fade .5s ease-out 0s backwards;
+  }
+  html:not(.anim-off) #panel-bk.is-open .panel-layer-head .eyebrow {
+    --bk-x: 16vw;
+    animation: bk-fly 1.2s var(--bk-ease) .06s backwards, bk-fade .5s ease-out .06s backwards;
+  }
+  html:not(.anim-off) #panel-bk.is-open .panel-layer-head .panel-subtitle {
+    --bk-x: 24vw;
+    animation: bk-fly 1.25s var(--bk-ease) .12s backwards, bk-fade .5s ease-out .12s backwards;
+  }
+  html:not(.anim-off) #panel-bk.is-open .panel-layer-head .panel-metrics {
+    --bk-x: 30vw;
+    animation: bk-fly 1.25s var(--bk-ease) .18s backwards, bk-fade .5s ease-out .18s backwards;
+  }
+
+  /* ── Таблица: блок летит целиком, строки проявляются каскадом сверху вниз ── */
+  html:not(.anim-off) #panel-bk.is-open .email-table-wrap {
+    --bk-x: 38vw;
+    animation: bk-fly 1.4s var(--bk-ease) .1s backwards, bk-fade .5s ease-out .1s backwards;
+  }
+  html:not(.anim-off) #panel-bk.is-open .email-table thead { animation: bk-fade .55s ease-out .30s backwards; }
+  html:not(.anim-off) #panel-bk.is-open .email-table tbody tr { animation: bk-fade .55s ease-out .42s backwards; }
+  html:not(.anim-off) #panel-bk.is-open .email-table tbody tr:nth-child(2) { animation-delay: .49s; }
+  html:not(.anim-off) #panel-bk.is-open .email-table tbody tr:nth-child(3) { animation-delay: .56s; }
+  html:not(.anim-off) #panel-bk.is-open .email-table tbody tr:nth-child(4) { animation-delay: .63s; }
+  html:not(.anim-off) #panel-bk.is-open .email-table tbody tr:nth-child(5) { animation-delay: .70s; }
+  html:not(.anim-off) #panel-bk.is-open .email-table tbody tr:nth-child(6) { animation-delay: .77s; }
+
+  /* ── Галерея: рамка летит дальше всех, картинка внутри чуть отстаёт ── */
+  html:not(.anim-off) #panel-bk.is-open .email-gallery {
+    --bk-x: 56vw;
+    animation: bk-fly 1.45s var(--bk-ease) .16s backwards, bk-fade .5s ease-out .16s backwards;
+  }
+  html:not(.anim-off) #panel-bk.is-open .email-gallery .gallery-track {
+    --bk-x: 12vw;
+    animation: bk-fly 1.5s var(--bk-ease) .2s backwards;
+  }
+
+  /* ── Стрелки и счётчик «01 / 02» появляются последними ── */
+  html:not(.anim-off) #panel-bk.is-open .email-gallery .gallery-controls button { animation: bk-pop .5s cubic-bezier(.34, 1.56, .64, 1) .85s backwards; }
+  html:not(.anim-off) #panel-bk.is-open .email-gallery .gallery-controls button + span + button { animation-delay: .95s; }
+  html:not(.anim-off) #panel-bk.is-open .email-gallery .gallery-controls span { animation: bk-rise .5s ease-out .9s backwards; }
+}
+/* ═══════════════════════════════════════════════════════════════
+   BK-PANEL-ANIM v1 · конец
+   ═══════════════════════════════════════════════════════════════ */
+
+
+/* ═══════════════════════════════════════════════════════════════
+   PANEL-ANIM v2 · начало
+   Зеркальный перенос анимации BK-PANEL-ANIM v1 на панели Ozon (#panel-ozon)
+   и Fitness (#panel-fitness): тот же характер выезда справа, те же дистанции,
+   тайминги и кривая. У этих панелей в шапке только надзаголовок и заголовок
+   (без подзаголовка и метрик), поэтому летят два элемента шапки.
+   Затронуты только панели Ozon и Fitness; панель БК не упоминается в селекторах.
+   Кейфреймы pf-* независимы от bk-*: откат любого блока не задевает другой.
+   Лупа (zoom-button) появляется вместе со стрелками — единственное допущение
+   сверх зеркального переноса (у BK лупы в галерее нет).
+   ОТКАТ: удалить этот блок целиком (от этой строки до «PANEL-ANIM v2 · конец»).
+   ═══════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: no-preference) {
+
+  @keyframes pf-fly  { from { transform: translate3d(var(--pf-x, 30vw), 0, 0); } to { transform: translate3d(0, 0, 0); } }
+  @keyframes pf-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pf-pop  { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: scale(1); } }
+  @keyframes pf-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  html:not(.anim-off) #panel-ozon,
+  html:not(.anim-off) #panel-fitness { --pf-ease: cubic-bezier(.22, 1, .36, 1); }
+
+  html:not(.anim-off) #panel-ozon .panel-frame,
+  html:not(.anim-off) #panel-fitness .panel-frame { overflow-x: hidden; }
+
+  /* При открытии общий сдвиг слоёв-обёрток заменён поэлементным.
+     При закрытии работают прежние правила — закрытие не менялось. */
+  html:not(.anim-off) #panel-ozon.is-open .panel-layer-head,
+  html:not(.anim-off) #panel-ozon.is-open .panel-layer-body,
+  html:not(.anim-off) #panel-fitness.is-open .panel-layer-head,
+  html:not(.anim-off) #panel-fitness.is-open .panel-layer-body { transform: none; transition: none; }
+
+  /* ── Шапка ── */
+  html:not(.anim-off) #panel-ozon.is-open .panel-layer-head .panel-title,
+  html:not(.anim-off) #panel-fitness.is-open .panel-layer-head .panel-title {
+    --pf-x: 42vw;
+    animation: pf-fly 1.35s var(--pf-ease) 0s backwards, pf-fade .5s ease-out 0s backwards;
+  }
+  html:not(.anim-off) #panel-ozon.is-open .panel-layer-head .eyebrow,
+  html:not(.anim-off) #panel-fitness.is-open .panel-layer-head .eyebrow {
+    --pf-x: 16vw;
+    animation: pf-fly 1.2s var(--pf-ease) .06s backwards, pf-fade .5s ease-out .06s backwards;
+  }
+
+  /* ── Таблица Ozon: блок летит целиком, строки — каскадом (3 строки) ── */
+  html:not(.anim-off) #panel-ozon.is-open .crm-table-block {
+    --pf-x: 38vw;
+    animation: pf-fly 1.4s var(--pf-ease) .1s backwards, pf-fade .5s ease-out .1s backwards;
+  }
+  html:not(.anim-off) #panel-ozon.is-open .ozon-table thead { animation: pf-fade .55s ease-out .30s backwards; }
+  html:not(.anim-off) #panel-ozon.is-open .ozon-table tbody tr { animation: pf-fade .55s ease-out .42s backwards; }
+  html:not(.anim-off) #panel-ozon.is-open .ozon-table tbody tr:nth-child(2) { animation-delay: .49s; }
+  html:not(.anim-off) #panel-ozon.is-open .ozon-table tbody tr:nth-child(3) { animation-delay: .56s; }
+
+  /* ── Таблица Fitness: лежит в панели без обёртки — анимируется сама ── */
+  html:not(.anim-off) #panel-fitness.is-open .fitness-table {
+    --pf-x: 38vw;
+    animation: pf-fly 1.4s var(--pf-ease) .1s backwards, pf-fade .5s ease-out .1s backwards;
+  }
+  html:not(.anim-off) #panel-fitness.is-open .fitness-table thead { animation: pf-fade .55s ease-out .30s backwards; }
+  html:not(.anim-off) #panel-fitness.is-open .fitness-table tbody tr { animation: pf-fade .55s ease-out .42s backwards; }
+  html:not(.anim-off) #panel-fitness.is-open .fitness-table tbody tr:nth-child(2) { animation-delay: .49s; }
+  html:not(.anim-off) #panel-fitness.is-open .fitness-table tbody tr:nth-child(3) { animation-delay: .56s; }
+
+  /* ── Галерея: рамка летит дальше всех, картинка внутри чуть отстаёт ── */
+  html:not(.anim-off) #panel-ozon.is-open .ozon-gallery,
+  html:not(.anim-off) #panel-fitness.is-open .fitness-crm-gallery {
+    --pf-x: 56vw;
+    animation: pf-fly 1.45s var(--pf-ease) .16s backwards, pf-fade .5s ease-out .16s backwards;
+  }
+  html:not(.anim-off) #panel-ozon.is-open .ozon-gallery .gallery-track,
+  html:not(.anim-off) #panel-fitness.is-open .fitness-crm-gallery .gallery-track {
+    --pf-x: 12vw;
+    animation: pf-fly 1.5s var(--pf-ease) .2s backwards;
+  }
+
+  /* ── Стрелки, счётчик и лупа появляются последними ── */
+  html:not(.anim-off) #panel-ozon.is-open .ozon-gallery .gallery-controls button,
+  html:not(.anim-off) #panel-fitness.is-open .fitness-crm-gallery .gallery-controls button { animation: pf-pop .5s cubic-bezier(.34, 1.56, .64, 1) .85s backwards; }
+  html:not(.anim-off) #panel-ozon.is-open .ozon-gallery .gallery-controls button + span + button,
+  html:not(.anim-off) #panel-fitness.is-open .fitness-crm-gallery .gallery-controls button + span + button { animation-delay: .95s; }
+  html:not(.anim-off) #panel-ozon.is-open .ozon-gallery .gallery-controls span,
+  html:not(.anim-off) #panel-fitness.is-open .fitness-crm-gallery .gallery-controls span { animation: pf-rise .5s ease-out .9s backwards; }
+  html:not(.anim-off) #panel-ozon.is-open .ozon-gallery .zoom-button,
+  html:not(.anim-off) #panel-fitness.is-open .fitness-crm-gallery .zoom-button { animation: pf-pop .5s cubic-bezier(.34, 1.56, .64, 1) .85s backwards; }
+}
+/* ═══════════════════════════════════════════════════════════════
+   PANEL-ANIM v2 · конец
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════
+   FIX 2026-12-07 v2 · BK-кейс: галерея от заголовка до контролов
+   Заголовок остаётся в исходном положении сверху и держится в одну
+   строку: его строка занимает всю ширину экрана. Галерея начинается
+   на уровне заголовка и тянется до линии со стрелками и счётчиком,
+   слайд центрируется внутри этого пространства. Только десктоп
+   (от 1101px), ниже — прежняя вёрстка. Откат: удалить блок целиком.
+   ═══════════════════════════════════════════════════════════════ */
+@media (min-width: 1101px) {
+  .bk-detail .detail-inner {
+    display: grid;
+    grid-template-columns: minmax(0, .78fr) minmax(0, 1.05fr) minmax(360px, 1.12fr);
+    grid-template-rows: auto 1fr;
+    align-content: center;
+    column-gap: clamp(22px, 3.2vw, 48px);
+  }
+
+  /* Заголовок — над всей сеткой, в одну строку, без переноса */
+  .bk-detail .detail-heading { grid-column: 1 / -1; grid-row: 1; }
+  .bk-detail .detail-title { white-space: nowrap; }
+
+  /* Обёртку колонок растворяем: её дети становятся элементами сетки */
+  .bk-detail .detail-columns { display: contents; }
+  .bk-detail .detail-columns > .detail-list { grid-row: 2; }
+
+  /* Галерея: от заголовка до низа текста, слайд центрируется внутри */
+  .bk-detail .bk-gallery {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FIX 2026-12-07 v3 · BK-кейс: стрелки и счётчик внутри рамки слайда
+   Галерея на экране «Burger King · лояльность» сжимается по ширине
+   кадров (fit-content), поэтому стрелки, счётчик и кнопка лупы больше
+   не выходят за края изображения — они лежат на самом слайде.
+   Вертикальная раскладка из FIX 2026-12-07 v2 не меняется.
+   Откат: удалить этот блок целиком.
+   ═══════════════════════════════════════════════════════════════ */
+.bk-detail .gallery {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  align-self: center;
+}
+.bk-detail .gallery-track { width: 100%; }
+
+
+/* ═══════════════════════════════════════════════════════════════
+   FIX 2026-12-07 v4 · Стрелки и счётчик — у нижнего края изображения
+   Ряд «← 01 / 02 →» в каруселях кейсов прижат к нижней кромке
+   слайда: стрелки по левому и правому краю изображения, счётчик —
+   по центру между ними. Сами стрелки и счётчик остаются внутри
+   рамки изображения. Стиль кнопок не меняется.
+   Откат: удалить этот блок целиком.
+   ═══════════════════════════════════════════════════════════════ */
+.gallery-controls {
+  top: auto;
+  bottom: 12px;
+  transform: none;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   FIX 2026-12-07 v5 · BK-кейс: галерея опущена до уровня красной линии
+   Верхний край слайда опускается на один уровень ниже — картинка
+   больше не поднимается выше условной линии верха секции. Величина
+   сдвига адаптивная: 3.6vh на десктопе, ограничена снизу и сверху.
+   Раскладка FIX v2/v3/v4 не меняется, стрелки и счётчик едут вниз
+   вместе с картинкой и остаются внутри рамки.
+   Если нужно опустить сильнее или слабее — увеличьте или уменьшите
+   значения внутри clamp().
+   Откат: удалить этот блок целиком.
+   ═══════════════════════════════════════════════════════════════ */
+@media (min-width: 1101px) {
+  .bk-detail .gallery {
+    transform: translateY(clamp(18px, 3.6vh, 44px));
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   FIX 2026-12-07 v6 · Карусели Ozon и Fitness: стрелки в рамках слайда
+   Контейнер карусели сжимается по ширине самого широкого кадра
+   (fit-content), как это уже сделано для BK-кейса в FIX v3. Поэтому
+   стрелки «назад/вперёд», счётчик «01 / 02» и кнопка лупы ложатся
+   точно на края изображения, а не в стороны от него. Положение
+   стрелок и счётчика у нижней кромки (FIX v4) сохраняется.
+   Откат: удалить этот блок целиком.
+   ═══════════════════════════════════════════════════════════════ */
+
+.slide-panel .gallery,
+.ozon-gallery,
+.ozon-case-gallery,
+.fitness-crm-gallery {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.slide-panel .gallery-track,
+.ozon-gallery .gallery-track,
+.ozon-case-gallery .gallery-track,
+.fitness-crm-gallery .gallery-track { width: 100%; }
+
+
+/* ═══════════════════════════════════════════════════════════════
+   FIX 2026-12-08 · Кейс Ozon: карусель без стрелок
+   На экране кейса Ozon Fresh в галерее один кадр (счётчик 01 / 01),
+   поэтому стрелки «назад/вперёд» не нужны — они скрываются.
+   Счётчик центрируется между краями кадра, кнопка лупы остаётся
+   на месте. Откат: удалить этот блок целиком.
+   ═══════════════════════════════════════════════════════════════ */
+.ozon-detail .gallery-controls { justify-content: center; }
+.ozon-detail .gallery-controls button { display: none; }
+
+
+/* ═══════════════════════════════════════════════════════════════
+   FIX 2026-12-08 · Кейс Fitness Shock: стрелки внизу и в кадре
+   Контейнер карусели (видео + галерея) сжимается по ширине баннера:
+   высота слайда задана явно (58vh, на планшете 38vh, на мобильных
+   52/50vh), картинка выводится по этой высоте с сохранением пропорций,
+   а контейнер обжимается по её ширине. Неактивный слайд выведен из
+   потока, чтобы широкий кадр не раздувал контейнер, пока показан
+   узкий. Ряд «← 01 / 02 →» прижат к нижней кромке изображения, его
+   края лежат внутри кадра; лупа — в правом верхнем углу кадра.
+   Стили кнопок не меняются. Откат: удалить этот блок целиком.
+   ═══════════════════════════════════════════════════════════════ */
+
+.fitness-gallery {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.fitness-gallery .gallery-track {
+  width: fit-content;
+  max-width: 100%;
+  min-height: 0;
+}
+
+.fitness-gallery .gallery-slide {
+  width: fit-content;
+  max-width: 100%;
+  height: auto;
+}
+
+.fitness-gallery .gallery-slide:not(.is-active) {
+  position: absolute;
+  inset: 0;
+  width: auto;
+}
+
+.fitness-gallery .gallery-slide img {
+  display: block;
+  width: auto;
+  height: 58vh;
+  max-height: none;
+  object-fit: contain;
+}
+
+.fitness-gallery .gallery-controls {
+  top: auto;
+  bottom: 12px;
+  transform: none;
+  left: 0;
+  right: 0;
+  padding: 0 12px;
+  justify-content: space-between;
+}
+
+@media (max-width: 1100px) {
+  .fitness-gallery .gallery-slide img { height: 38vh; }
+}
+@media (max-width: 760px) {
+  .fitness-gallery .gallery-slide img { height: 52vh; }
+}
+@media (max-width: 400px) {
+  .fitness-gallery .gallery-slide img { height: 50vh; }
+}
+
+
+/* ——— Контакты: компактная рамка почты со значком копирования, уведомление, ховеры Telegram/WhatsApp ——— */
+
+/* Рамка вокруг почты остаётся, но сжимается ровно под текст адреса */
+.contact-email { width: fit-content; min-height: 46px; gap: 12px; padding: 0 16px; text-transform: none; letter-spacing: 0; }
+
+/* Надпись «нажми, чтобы скопировать» превращаем в значок: текст скрывается,
+   на его месте — две скруглённые пластины. Клик по значку = клик по кнопке почты. */
+.contact-email span { display: inline-block; flex: none; width: 17px; height: 17px; font-size: 0; background-color: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='8.5' y='3.5' width='12' height='12' rx='3.5'/%3E%3Crect x='3.5' y='8.5' width='12' height='12' rx='3.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='8.5' y='3.5' width='12' height='12' rx='3.5'/%3E%3Crect x='3.5' y='8.5' width='12' height='12' rx='3.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* Уведомление «Скопировано»: маленькая плашка снизу по центру */
+.copy-toast { position: fixed; z-index: 90; bottom: 28px; left: 50%; padding: 8px 14px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; opacity: 0; transform: translate(-50%, 10px); pointer-events: none; transition: opacity .25s ease, transform .25s ease; }
+.copy-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+/* При наведении кнопки окрашиваются в фирменные цвета логотипов */
+.contact-button[href*="t.me"]:hover, .contact-button[href*="telegram"]:hover { border-color: #29a9ea; background: #29a9ea; color: #fff; }
+.contact-button[href*="wa.me"]:hover, .contact-button[href*="whatsapp"]:hover, .contact-button[href*="api.whatsapp"]:hover { border-color: #0cc437; background: #0cc437; color: #fff; }
+
+@media (max-width: 760px) {
+  .contact-email { min-height: 42px; padding: 0 12px; gap: 10px; }
+  .contact-email span { width: 15px; height: 15px; }
+  .copy-toast { bottom: 20px; }
+}
+
+
+/* ——— FIX 2026-12-08: плашка «Скопировано» внутри рамки почты + высота контактов 60% ——— */
+
+.contact-email { position: relative; }
+
+/* Плашка лежит поверх всей кнопки почты: тёмный фон, мелкий шрифт, по центру рамки.
+   Селектор усилен до .contact-email .copy-note, чтобы перебить прошлый
+   .contact-email span (маску значка, width/height 17px, font-size 0) для плашки. */
+.contact-email .copy-note {
+  position: absolute; inset: 0;
+  display: flex; flex: none; align-items: center; justify-content: center;
+  width: 100%; height: 100%;
+  background: var(--ink); color: #fff;
+  font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  -webkit-mask: none; mask: none;
+  opacity: 0; pointer-events: none;
+  transition: opacity .22s ease;
+}
+.contact-email .copy-note.is-visible { opacity: 1; }
+
+/* Ховер почты остаётся как был, но плашка чуть контрастнее поверх тёмного фона */
+.contact-email:hover .copy-note { background: rgb(23 25 30 / 92%); }
+
+/* Секция контактов выше: примерно 60% экрана (только десктоп, мобильная компактность не трогаем) */
+@media (min-width: 761px) {
+  .contact { min-height: 60vh; min-height: 60svh; }
+}
+
+@media (max-width: 760px) {
+  .contact-email .copy-note { font-size: 10px; }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   CRM-FLOW 2026-12-08 · Ozon: схема цепочки писем вместо таблицы
+   Блок .crm-table-block в панели Ozon (#panel-ozon) теперь рисует
+   welcome-цепочку и полосу триггерных писем (по макету Евгении).
+   Кнопка .crm-flow-zoom открывает схему в приближенном виде:
+   Esc, крестик или клик по фону — закрыть.
+   Старые правила .ozon-table остаются в файле и просто перестают
+   применяться — таблицы в разметке больше нет.
+   ОТКАТ: удалить этот блок целиком (от этой строки
+   до «CRM-FLOW 2026-12-08 · конец») и вернуть таблицу в index.html.
+   ═══════════════════════════════════════════════════════════════ */
+.crm-table-block.panel-table-block {
+  position: relative;
+  margin-top: 30px;
+  padding: clamp(16px, 1.8vw, 26px);
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgb(6 55 61 / 16%);
+}
+
+.crm-flow { display: grid; gap: 13px; }
+
+.flow-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 14px;
+  border: 1.5px solid;
+  border-radius: 12px;
+  font-size: 12.5px;
+  line-height: 1.42;
+}
+.flow-card h4 { margin: 0; font-size: 13px; font-weight: 900; letter-spacing: -.012em; }
+.flow-card p { margin: 0; }
+.flow-goal { margin-top: auto; padding-top: 5px; font-size: 11.5px; font-style: italic; opacity: .66; }
+
+/* Старт: оффер первого касания */
+.flow-card--start { background: #fdefe5; border-color: #e05a3a; color: #6c3013; }
+.flow-card--start h4 { color: #d84b26; }
+
+/* Развилка */
+.flow-branch { display: flex; justify-content: center; gap: 12px; }
+.flow-pill { padding: 4px 13px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .02em; white-space: nowrap; }
+.flow-pill--yes { background: #2f9e57; color: #fff; }
+.flow-pill--no  { background: #f2a35c; color: #fff; }
+
+/* Две ветки рядом: слева «Купил», справа «Не купил» */
+.flow-branches { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.flow-col { display: grid; gap: 8px; align-content: start; }
+.flow-sep { text-align: center; font-size: 13px; line-height: 1; color: rgb(6 55 61 / 55%); }
+
+/* Ветка «Купил» — мятная */
+.flow-card--green { background: #e7f4ed; border-color: #3aa76d; color: #1d4a33; }
+.flow-card--green h4 { color: #237a4d; }
+
+/* Ветка «Не купил» — оранжевая */
+.flow-card--orange { background: #fdf1e4; border-color: #f2a35c; color: #6b4318; }
+.flow-card--orange h4 { color: #c96a1c; }
+
+/* Итог: возврат в ветку «Купил» */
+.flow-card--result { gap: 5px; background: #fff; border: 2px dashed #3aa76d; }
+
+/* Полоса триггерных писем */
+.flow-triggers h3 { margin-bottom: 4px; }
+.flow-triggers-sub { margin: 0 0 12px; font-size: 12.5px; opacity: .82; }
+.flow-trigger-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 11px; }
+.flow-trigger {
+  display: flex; flex-direction: column; gap: 5px;
+  padding: 11px 12px;
+  border: 1.5px solid rgb(6 55 61 / 20%);
+  border-radius: 12px;
+  background: #fdfdfc;
+  font-size: 11.5px;
+  line-height: 1.42;
+}
+.flow-trigger h4 { margin: 0; font-size: 12px; font-weight: 900; letter-spacing: -.01em; }
+.flow-trigger p { margin: 0; }
+.flow-trigger .flow-goal { margin-top: auto; }
+.flow-trigger-badge {
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #ece9fb;
+  color: #4a3d92;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+/* Лупа схемы: та же кнопка, что у галереи, но над белой картой */
+.crm-table-block .crm-flow-zoom { top: 12px; right: 12px; bottom: auto; z-index: 5; }
+
+/* Лайтбокс-лупа: отдельный слой, не смешивается с фотолайтбоксом */
+.crm-flow-lightbox[hidden] { display: none; }
+.crm-flow-lightbox {
+  position: fixed; z-index: 300; inset: 0;
+  display: flex;
+  overflow: auto; overscroll-behavior: contain;
+  padding: clamp(14px, 3vh, 34px) clamp(12px, 3vw, 34px);
+  background: rgb(15 16 19 / 94%);
+  opacity: 0; pointer-events: none;
+  transition: opacity .22s ease;
+}
+.crm-flow-lightbox.is-open { opacity: 1; pointer-events: auto; }
+.crm-flow-lightbox-inner { width: min(1100px, 100%); margin: auto; transform-origin: center center; }
+.crm-flow-lightbox .crm-flow-table-block,
+.crm-flow-lightbox .crm-flow-zoom { display: none; }
+.crm-flow-lightbox .crm-table-block { margin-top: 0; box-shadow: 0 30px 90px rgb(0 0 0 / 45%); }
+.crm-flow-lightbox .flow-trigger-grid { grid-template-columns: repeat(5, 1fr); } /* в лупе — как на макете */
+.crm-flow-lightbox-close {
+  position: absolute; z-index: 2; top: 17px; right: 20px;
+  display: grid; place-items: center;
+  width: 44px; height: 44px;
+  border: 0; border-radius: 50%;
+  background: rgb(15 16 19 / 78%);
+  color: #fff; font-size: 26px; line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 40%);
+}
+.crm-flow-lightbox-close:hover { background: rgb(15 16 19 / 94%); }
+
+/* Появление схемы: карта вылетает целиком (правило в PANEL-ANIM v2),
+   внутри — каскад своих элементов */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes crm-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes crm-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes crm-pop  { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: scale(1); } }
+
+  html:not(.anim-off) #panel-ozon.is-open .crm-flow > * { animation: crm-fade .5s ease-out backwards; }
+  html:not(.anim-off) #panel-ozon.is-open .crm-flow > *:nth-child(1) { animation-delay: .30s; }
+  html:not(.anim-off) #panel-ozon.is-open .crm-flow > *:nth-child(2) { animation-delay: .38s; }
+  html:not(.anim-off) #panel-ozon.is-open .crm-flow > *:nth-child(3) { animation-delay: .46s; }
+  html:not(.anim-off) #panel-ozon.is-open .crm-flow > *:nth-child(4) { animation-delay: .54s; }
+
+  html:not(.anim-off) #panel-ozon.is-open .flow-triggers { animation: crm-fade .5s ease-out .62s backwards; }
+  html:not(.anim-off) #panel-ozon.is-open .flow-trigger-grid > article { animation: crm-rise .5s ease-out backwards; }
+  html:not(.anim-off) #panel-ozon.is-open .flow-trigger-grid > article:nth-child(1) { animation-delay: .70s; }
+  html:not(.anim-off) #panel-ozon.is-open .flow-trigger-grid > article:nth-child(2) { animation-delay: .76s; }
+  html:not(.anim-off) #panel-ozon.is-open .flow-trigger-grid > article:nth-child(3) { animation-delay: .82s; }
+  html:not(.anim-off) #panel-ozon.is-open .flow-trigger-grid > article:nth-child(4) { animation-delay: .88s; }
+  html:not(.anim-off) #panel-ozon.is-open .flow-trigger-grid > article:nth-child(5) { animation-delay: .94s; }
+
+  html:not(.anim-off) #panel-ozon.is-open .crm-flow-zoom { animation: crm-pop .5s cubic-bezier(.34, 1.56, .64, 1) .95s backwards; }
+}
+
+@media (max-width: 940px) {
+  .crm-flow-lightbox .flow-trigger-grid { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); }
+}
+
+/* Узкие экраны: ветки складываются друг под другом */
+@media (max-width: 460px) {
+  .flow-branches { grid-template-columns: 1fr; }
+  .flow-branch { flex-direction: column; align-items: center; gap: 6px; }
+}
+/* ═══════════════════ CRM-FLOW 2026-12-08 · конец ═══════════════════ */
+
+
+/* ═══════════════════════════════════════════════════════════════
+   CRM-FLOW FINAL 2026-12-08 · Ozon: схема ровно по согласованному макету
+   Welcome-цепочка в два ряда: сверху зелёная ветка («Спасибо за заказ»,
+   рядом шире — «Триггерные письма»), снизу оранжевая («Скидка сгорит»,
+   «Может, начнём с малого?», «Последнее письмо») и итоговый блок
+   с пунктирной стрелкой вверх. Слева — стартовый блок и таблетки
+   «купил / не купил» по центру высоты схемы. Стрелки ↓ из разметки
+   скрыты — на макете их нет. Компактные размеры — только в панели,
+   лупа остаётся крупной. Содержимое карточек не менялось — только CSS.
+   Откат: удалить блок целиком (от этой строки до «CRM-FLOW FINAL · конец»).
+   ═══════════════════════════════════════════════════════════════ */
+
+/* — Сетка welcome-цепочки: 6 колонок × 2 ряда (панель + лупа) — */
+.crm-table-block .crm-flow {
+  grid-template-columns:
+    minmax(0, .85fr)    /* стартовый блок */
+    minmax(0, .5fr)     /* таблетки купил / не купил */
+    minmax(0, 1fr)      /* письмо 1 — общий столбец обоих рядов */
+    minmax(0, 1fr)      /* письмо 2 */
+    minmax(0, 1fr)      /* письмо 3 — нижний ряд */
+    minmax(0, 1.08fr);  /* итоговый блок */
+  gap: 10px;
+  align-items: stretch;
+}
+
+/* стартовый блок — слева, по центру высоты схемы */
+.crm-table-block .flow-card--start { grid-column: 1; grid-row: 1 / 3; align-self: center; }
+
+/* развилка — столбиком справа от старта, по центру высоты */
+.crm-table-block .flow-branch {
+  grid-column: 2; grid-row: 1 / 3;
+  align-self: center;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+/* ветки раскрываем на уровень сетки схемы: зелёный ряд сверху, оранжевый снизу */
+.crm-table-block .flow-branches { display: contents; }
+.crm-table-block .flow-col { display: grid; gap: 10px; align-items: start; }
+.crm-table-block .flow-col--bought {
+  grid-column: 3 / 6; grid-row: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr);
+}
+.crm-table-block .flow-col--not-bought {
+  grid-column: 3 / 6; grid-row: 2;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* итоговый блок — правее нижнего ряда */
+.crm-table-block .flow-result { grid-column: 6; grid-row: 2; align-self: start; }
+
+/* стрелки ↓ из разметки: на макете их нет — скрыты */
+.crm-table-block .flow-sep { display: none; }
+
+/* пунктирная стрелка вверх над итоговым блоком */
+.crm-table-block .crm-flow::before {
+  content: "";
+  grid-column: 6; grid-row: 1;
+  justify-self: center; align-self: end;
+  margin-bottom: 31px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 7px solid #3aa76d;
+}
+.crm-table-block .crm-flow::after {
+  content: "";
+  grid-column: 6; grid-row: 1;
+  justify-self: center; align-self: end;
+  width: 2px; height: 24px; margin-bottom: 7px;
+  background-image: linear-gradient(to bottom, #3aa76d 55%, transparent 55%);
+  background-size: 2px 5px;
+}
+
+/* — Компактные размеры: только копия в панели, лупа остаётся крупной — */
+.crm-table-block.panel-table-block:not(.crm-flow-lightbox *) {
+  margin-top: 14px;
+  padding: clamp(10px, 1.1vw, 16px) clamp(12px, 1.4vw, 20px);
+  border-radius: 14px;
+}
+.crm-table-block.panel-table-block:not(.crm-flow-lightbox *) .flow-card {
+  gap: 2px;
+  padding: 7px 9px;
+  border-width: 1px;
+  border-radius: 9px;
+  font-size: 9.5px;
+  line-height: 1.38;
+}
+.crm-table-block.panel-table-block:not(.crm-flow-lightbox *) .flow-card h4 { font-size: 10px; }
+.crm-table-block.panel-table-block:not(.crm-flow-lightbox *) .flow-goal { padding-top: 2px; font-size: 9px; }
+.crm-table-block.panel-table-block:not(.crm-flow-lightbox *) .flow-pill { padding: 2px 8px; font-size: 8.5px; }
+.crm-table-block.panel-table-block:not(.crm-flow-lightbox *) .flow-triggers-sub { margin: 0 0 6px; font-size: 10px; }
+.crm-table-block.panel-table-block:not(.crm-flow-lightbox *) .flow-trigger {
+  gap: 3px;
+  padding: 7px 8px;
+  border-width: 1px;
+  border-radius: 9px;
+  font-size: 9px;
+  line-height: 1.38;
+}
+.crm-table-block.panel-table-block:not(.crm-flow-lightbox *) .flow-trigger h4 { font-size: 9.5px; }
+.crm-table-block.panel-table-block:not(.crm-flow-lightbox *) .flow-trigger .flow-goal { padding-top: 2px; font-size: 8.5px; }
+.crm-table-block.panel-table-block:not(.crm-flow-lightbox *) .flow-trigger-badge { padding: 2px 7px; font-size: 8px; }
+
+/* итоговый блок: зелёная пунктирная рамка и в панели (правило — после компактных) */
+.crm-table-block.panel-table-block:not(.crm-flow-lightbox *) .flow-result,
+.crm-table-block .flow-result { gap: 5px; background: #fff; border: 2px dashed #3aa76d; }
+
+/* Полоса триггеров: 5 карточек в ряд и в панели, и в лупе */
+.crm-table-block .flow-trigger-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+.crm-table-block .flow-triggers h3 { margin: 0 0 4px; font-size: 13px; letter-spacing: -.01em; }
+
+/* Ветки проявляются как единые ряды (в базовом блоке анимация
+   приходилась на .flow-branches, а он теперь display: contents) */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.anim-off) #panel-ozon.is-open .flow-col--bought { animation: crm-fade .5s ease-out .46s backwards; }
+  html:not(.anim-off) #panel-ozon.is-open .flow-col--not-bought { animation: crm-fade .5s ease-out .5s backwards; }
+}
+
+/* Узкие экраны: схема складывается в одну колонку */
+@media (max-width: 900px) {
+  .crm-table-block .crm-flow { grid-template-columns: 1fr; }
+  .crm-table-block .flow-card--start,
+  .crm-table-block .flow-branch,
+  .crm-table-block .flow-col--bought,
+  .crm-table-block .flow-col--not-bought,
+  .crm-table-block .flow-result { grid-column: auto; grid-row: auto; align-self: auto; }
+  .crm-table-block .crm-flow::before,
+  .crm-table-block .crm-flow::after { display: none; }
+  .crm-table-block .flow-branch { flex-direction: row; justify-content: center; }
+  .crm-table-block .flow-col--bought,
+  .crm-table-block .flow-col--not-bought { grid-template-columns: 1fr; }
+  .crm-table-block .flow-trigger-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+}
+/* ═══════════════════ CRM-FLOW FINAL 2026-12-08 · конец ═══════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════
+   FIX 2026-12-08 v3 · Ozon: пустое место между обзорным экраном
+   (метрики +13,7% / +9,2% / +8,3% / +0,6) и экраном «Задачи/Результаты»
+   сокращено примерно на 20% (~95px).
+
+   Что меняется и почему:
+   1) .case-overview: нижний отступ 64px → 30px — гарантированное
+      подтягивание метрик к следующему экрану;
+   2) .case-detail: верхний отступ clamp(84px, 10vh, 118px) →
+      clamp(56px, 6.5vh, 80px) — экран «Задачи» начинается выше;
+   3) минимальная высота обеих секций 100svh → calc(100svh - 48px):
+      контент центрирован, поэтому лишнее свободное место делится
+      между верхом и низом секции — сжатие высоты убирает половину
+      этого запаса у нижнего края обзорного экрана и у верхнего края
+      детального.
+
+   Не затронуто: все цифры, картинки, тексты, мобильные отступы
+   (обёрнуто в @media min-width: 761px), другие кейсы (правила
+   привязаны к .section.ozon-* и не касаются #panel-ozon).
+   ОТКАТ: удалить этот блок целиком.
+   ═══════════════════════════════════════════════════════════════ */
+@media (min-width: 761px) {
+  .section.ozon-overview {
+    min-height: calc(100vh - 48px);
+    min-height: calc(100svh - 48px);
+    padding-bottom: 30px;
+  }
+  .section.ozon-detail {
+    min-height: calc(100vh - 48px);
+    min-height: calc(100svh - 48px);
+    padding-top: clamp(56px, 6.5vh, 80px);
+  }
+}
+/* ═══════════════════ FIX 2026-12-08 v3 · конец ═══════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════
+   FIX 2026-12-08 v2 · Ozon CRM-панель: стрелки в рамках изображения
+   В панели «CRM-коммуникации» (#panel-ozon) слайды разной ширины:
+   промо-баннер уже письма-триггера, поэтому дорожка карусели
+   оставалась по ширине самого широкого кадра, а стрелки «←/→»
+   и счётчик «01 / 02» стояли за краями активной картинки.
+   Дорожка теперь сжимается по активному слайду (тот же приём,
+   что уже применён в fitness-галерее), и стрелки ложатся точно
+   на края текущего изображения. Вертикальное положение у нижней
+   кромки (FIX 2026-12-07 v4) и стиль кнопок не меняются.
+   Откат: удалить этот блок целиком.
+   ═══════════════════════════════════════════════════════════════ */
+.ozon-gallery .gallery-track {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.ozon-gallery .gallery-slide {
+  width: fit-content;
+  max-width: 100%;
+  height: auto;
+}
+
+.ozon-gallery .gallery-slide:not(.is-active) {
+  position: absolute;
+  inset: 0;
+  width: auto;
+}
+
+.ozon-gallery .gallery-slide img {
+  width: auto;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ЛУПА 2026-12-09 · наведение и клик на всём изображении
+   У кадров галерей (.gallery-slide img) курсор-лупа уже стоял.
+   Добавляем страховку на все картинки с data-lightbox и на полотно
+   схемы Ozon: увеличенный вид открывается кликом в любую точку,
+   а не только по кнопке ⊕ в углу. Логотипы в веере и портрет в
+   хиро не трогаем — это навигация и оформление, не материалы.
+   Откат: удалить этот блок целиком.
+   ═══════════════════════════════════════════════════════════════ */
+[data-lightbox] { cursor: zoom-in; }
+#ozon-crm-scheme { cursor: zoom-in; }
+
+
+/* ═══════════════════════════════════════════════════════════════
+   FIX 2026-12-09 · Fitness CRM-панель: стрелки в рамках изображения
+   В панели «Fitness Shock · CRM» (#panel-fitness) слайды разной
+   ширины: дорожка карусели держала ширину самого широкого кадра,
+   и на узком слайде стрелки «←/→» и счётчик «01 / 03» выходили за
+   края картинки. Приём тот же, что в FIX 2026-12-08 v2 для Ozon:
+   дорожка сжимается по активному слайду, неактивные слайды выведены
+   из потока. Стрелки, счётчик и лупа ложатся точно на края текущего
+   изображения при любом кадре карусели. Вертикальное положение у
+   нижней кромки (FIX 2026-12-07 v4) и стиль кнопок не меняются.
+   Откат: удалить этот блок целиком.
+   ═══════════════════════════════════════════════════════════════ */
+.fitness-crm-gallery .gallery-track {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.fitness-crm-gallery .gallery-slide {
+  width: fit-content;
+  max-width: 100%;
+  height: auto;
+}
+
+.fitness-crm-gallery .gallery-slide:not(.is-active) {
+  position: absolute;
+  inset: 0;
+  width: auto;
+}
+
+.fitness-crm-gallery .gallery-slide img {
+  width: auto;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   /* ═══════════════════════════════════════════════════════════════
+   FIX 2026-12-09 12:55 · Обзорный экран Ozon: высота сокращена на 20%.
+   Отличие от прошлой версии: селектор больше не требует, чтобы у
+   секции был класс .section — правило срабатывает по одному классу
+   .ozon-overview, какой бы ни был полный список классов в HTML.
+   Правило стоит в самом конце файла и с !important перекрывает
+   базовый .case-overview (100svh) и FIX 2026-12-08 v3 (100svh − 48px).
+   Сжимается пустое бирюзовое поле сверху и снизу: контент
+   центрирован, текст и метрики остаются на своих местах.
+   ОТКАТ: удалить этот блок целиком.
+   ═══════════════════════════════════════════════════════════════ */
+.ozon-overview {
+  min-height: calc(80vh - 38px) !important;
+  min-height: calc(80svh - 38px) !important;
+}
+/* ═══════════════════ FIX 2026-12-09 12:55 · конец ═══════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════
+   FITNESS CRM CHIPS 2026-12-09 14:45 · Fitness Shock · CRM
+   Три плашки каналов коммуникаций (Email-рассылки, Push-уведомления,
+   Личный кабинет) между заголовком «CRM-коммуникации» и таблицей.
+   Плашки вставляет main.js (секция 11): таблица оборачивается вместе
+   с ними в .fitness-crm-chips-wrap, поэтому сетка панели не меняется —
+   плашки занимают только левую колонку и не заходят на изображение
+   справа. Оформление — палитра Fitness: крем на лиловом.
+   Откат: удалить этот блок целиком и секцию 11 в main.js.
+   ═══════════════════════════════════════════════════════════════ */
+
+.fitness-crm-chips-wrap { min-width: 0; }
+
+.fitness-crm-chips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.1vw, 16px);
+  margin: clamp(26px, 3.4vh, 50px) 0 clamp(20px, 3.2vh, 36px);
+}
+
+.fitness-crm-chip {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, .6vh, 7px);
+  padding: clamp(12px, 1.2vw, 16px) clamp(14px, 1.4vw, 18px);
+  background: var(--fitness-cream);
+  color: var(--fitness-ink);
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgb(57 35 63 / 18%);
+}
+
+.fitness-crm-chip .chip-emoji {
+  font-size: clamp(18px, 1.6vw, 23px);
+  line-height: 1;
+}
+
+.fitness-crm-chip .chip-title {
+  font-size: clamp(15px, 1.15vw, 20px);
+  font-weight: 900;
+  letter-spacing: -.04em;
+  line-height: 1.1;
+}
+
+/* каскад появления — тот же приём, что у таблицы и галереи панели */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.anim-off) #panel-fitness.is-open .fitness-crm-chip {
+    --pf-x: 38vw;
+    animation: pf-fly 1.3s var(--pf-ease, cubic-bezier(.22, 1, .36, 1)) .14s backwards,
+      pf-fade .5s ease-out .14s backwards;
+  }
+  html:not(.anim-off) #panel-fitness.is-open .fitness-crm-chip:nth-child(2) { animation-delay: .22s, .22s; }
+  html:not(.anim-off) #panel-fitness.is-open .fitness-crm-chip:nth-child(3) { animation-delay: .3s, .3s; }
+}
+
+@media (max-width: 700px) {
+  .fitness-crm-chips { grid-template-columns: 1fr; gap: 10px; margin: 14px 0 16px; }
+}
+/* ═══════════════════ FITNESS CRM CHIPS 2026-12-09 · конец ═══════════════════ */
+
+/* ═══════════════════ HERO-CLOUD 2026-12-09 · начало ═══════════════════
+   Первый экран: фигура и облако логотипов вокруг неё.
+   Откат: удалить этот блок, вернуть прежние index.html и раздел 9 в main.js.
+   Анимируются только transform / opacity / filter, логотипы не кликабельны. */
+.hero { position: relative; }
+.hero-cloud {
+  --cloud-ease: cubic-bezier(.22, 1, .36, 1);
+  --card-w: clamp(104px, 11.5vw, 196px);
+  --card-r: clamp(13px, 1.4vw, 22px);
+  --mx: 0; --my: 0;
+  position: absolute; inset: 0; z-index: 2; pointer-events: none; user-select: none;
+}
+.hero-girl {
+  position: absolute; z-index: 3; bottom: 0; left: 65%;
+  width: auto; height: min(88svh, 900px); aspect-ratio: 848 / 1232;
+  transform: translateX(-50%);
+  translate: calc(var(--mx) * -5px) calc(var(--my) * -3px);
+  transition: opacity .9s ease, transform 1.2s var(--cloud-ease), translate .9s ease-out;
+  -webkit-user-drag: none;
+}
+.cloud-js .hero-cloud:not(.is-ready) .hero-girl { opacity: 0; transform: translate(-50%, 26px); }
+
+.cloud-cards { display: contents; }
+.cloud-card {
+  position: absolute; top: 0; left: 0; z-index: 2; width: var(--card-w);
+  opacity: 0; will-change: transform;
+  transition: transform 1.6s var(--cloud-ease), opacity .7s ease, filter .6s ease;
+}
+.cloud-card[data-depth="front"] { z-index: 4; --par: 16; }
+.cloud-card[data-depth="back"] { z-index: 2; --par: 8; }
+.cloud-card.is-moving { z-index: 2; filter: blur(3px); }
+.hero-cloud.is-ready .cloud-card { opacity: 1; }
+.cloud-card[data-card="2"] { width: calc(var(--card-w) * .92); }
+
+.cloud-float { animation: cloud-drift-a 7s ease-in-out infinite; }
+.cloud-card[data-card="1"] .cloud-float { animation-name: cloud-drift-b; animation-duration: 8.2s; animation-delay: -2s; }
+.cloud-card[data-card="2"] .cloud-float { animation-name: cloud-drift-c; animation-duration: 6.6s; animation-delay: -4s; }
+.cloud-card[data-card="3"] .cloud-float { animation-duration: 9s; animation-delay: -5s; }
+.cloud-card[data-card="4"] .cloud-float { animation-name: cloud-drift-b; animation-duration: 7.6s; animation-delay: -1s; }
+.cloud-card[data-card="5"] .cloud-float { animation-name: cloud-drift-c; animation-duration: 8.8s; animation-delay: -3s; }
+.hero-cloud.is-paused .cloud-float { animation-play-state: paused; }
+@keyframes cloud-drift-a { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(7px, -13px, 0) rotate(1.2deg); } }
+@keyframes cloud-drift-b { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(-9px, 10px, 0) rotate(-1.4deg); } }
+@keyframes cloud-drift-c { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(6px, 12px, 0) rotate(1deg); } }
+
+.cloud-face {
+  display: grid; place-items: center; overflow: hidden; border-radius: var(--card-r);
+  background: #fff;
+  translate: calc(var(--mx) * var(--par, 8) * 1px) calc(var(--my) * var(--par, 8) * .6px);
+  transition: translate .9s ease-out, box-shadow .6s ease;
+  box-shadow: 0 14px 30px -14px rgb(23 25 30 / .32), 0 2px 6px rgb(23 25 30 / .1);
+}
+.cloud-card[data-depth="front"] .cloud-face { box-shadow: 0 28px 48px -18px rgb(23 25 30 / .46), 0 3px 9px rgb(23 25 30 / .14); }
+.cloud-face img { display: block; width: 100%; height: auto; }
+.cloud-face.card-fill img { aspect-ratio: 1 / 1; object-fit: cover; }
+.cloud-face.card-pad { padding: 9%; }
+
+/* Shocks: без белой плашки; скругление, обрезка и тень — как у остальных карточек. */
+.cloud-card[data-card="4"] .cloud-face {
+  background: transparent;
+  padding: 0;
+}
+
+html.anim-off .cloud-float { animation: none !important; }
+html.anim-off .cloud-card, html.anim-off .hero-girl, html.anim-off .cloud-face { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .cloud-float { animation: none !important; }
+  .cloud-card, .hero-girl, .cloud-face { transition: none !important; }
+}
+@media (max-width: 760px) {
+  .hero-cloud { --card-w: clamp(60px, 19vw, 92px); --card-r: 12px; }
+  .hero-girl { left: 50%; width: min(86vw, 360px); height: auto; }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .hero-girl { width: min(64vw, 270px); }
+}
+/* ═══════════════════ HERO-CLOUD 2026-12-09 · конец ═══════════════════ */
