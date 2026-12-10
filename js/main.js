@@ -332,7 +332,7 @@
     }
   });
 
-  /* ── 7. Пульсация кнопок после 15 секунд ───────────────────── */
+  /* ── 7. Пульсация кнопок после 7 секунд ───────────────────── */
 
   var pulseTimers = new WeakMap();
 
@@ -344,7 +344,7 @@
       if (entry.isIntersecting) {
         pulseTimers.set(screen, setTimeout(function () {
           if (animOn) tab.classList.add('is-pulsing');
-        }, 15000));
+        }, 7000));
       } else {
         clearTimeout(pulseTimers.get(screen));
         pulseTimers.delete(screen);
@@ -641,5 +641,60 @@
     }
   }
 
+  /* ── 12. Экраны кейсов (Burger King, Ozon, Fitness): появление сверху вниз ─ */
+  /* Экран «взводится» (прячется шторкой) и проигрывает анимацию, когда он виден
+     больше чем наполовину; когда полностью ушёл — сбрасывается и при следующем
+     входе играет снова. Положение читаем через getBoundingClientRect:
+     IntersectionObserver не видит элемент, спрятанный clip-path.
+     Стили — в блоках BK-DETAIL-ANIM, OZON-DETAIL-ANIM, FITNESS-DETAIL-ANIM. */
+
+  function armDetailScreen(screen) {
+    var ticking = false;
+    var ready = true;
+
+    /* Главная картинка галереи расшифровывается заранее: пока экран спрятан шторкой,
+       браузер не рисует её, и без этого она «доезжала» бы с задержкой.
+       (Если первый слайд — видео, как у Fitness, ждать нечего.) */
+    var image = screen.querySelector('.gallery-slide.is-active img');
+    if (image) {
+      ready = false;
+      var done = function () { if (!ready) { ready = true; check(); } };
+      image.loading = 'eager';
+      if (image.decode) { image.decode().then(done, done); } else { done(); }
+      setTimeout(done, 1500);
+    }
+
+    function check() {
+      ticking = false;
+      var rect = screen.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var shown = Math.min(vh, rect.bottom) - Math.max(0, rect.top);
+      /* Запускаем, когда экран виден больше чем наполовину. */
+      if (shown >= Math.min(vh, rect.height) * 0.55 && ready) {
+        screen.classList.add('is-revealed');
+      } else if (shown <= 0) {
+        screen.classList.remove('is-revealed');
+      }
+    }
+
+    function schedule() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(check);
+    }
+
+    screen.classList.add('is-armed');
+    if (screen.parentElement) screen.parentElement.classList.add('has-armed-detail');
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    check();
+  }
+
+  if (!prefersReduced) {
+    ['.bk-detail', '.ozon-detail', '.fitness-detail'].forEach(function (selector) {
+      var screen = document.querySelector(selector);
+      if (screen) armDetailScreen(screen);
+    });
+  }
 
 })();
